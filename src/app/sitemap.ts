@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const posts = await getBlogPosts();
     blogEntries = (posts || []).map((post: any) => ({
       url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: post.date ? new Date(post.date) : new Date(),
+      lastModified: post.metadata?.date || post.date ? new Date(post.metadata?.date || post.date) : new Date(),
       changeFrequency: 'weekly' as const,
       priority: 0.8
     }));

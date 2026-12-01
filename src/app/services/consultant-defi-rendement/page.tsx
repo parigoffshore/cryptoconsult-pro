@@ -72,7 +72,7 @@ export default function ConsultantDefiPage() {
                 <tr>
                   <td className="py-3 px-4 font-bold text-white">Garantie du capital prêté</td>
                   <td className="py-3 px-4 text-red-400">Réserve fractionnaire bancaire</td>
-                  <td className="py-3 px-4 text-emerald-400 font-bold bg-[#171204]">Sur-collatéralisation (>130 %) liquidable automatiquement</td>
+                  <td className="py-3 px-4 text-emerald-400 font-bold bg-[#171204]">Sur-collatéralisation (&gt;130 %) liquidable automatiquement</td>
                 </tr>
               </tbody>
             </table>

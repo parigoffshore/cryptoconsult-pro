@@ -161,6 +161,29 @@ export default function CryptoSimulator() {
     const objective = questions[0].options[choices[0] ?? 1];
     const priorityNeed = questions[7].options[choices[7] ?? 1];
 
+    const rawAnswers = {
+      profile: profileName,
+      scores: {
+        conservateur: totalScores[0],
+        explorateur: totalScores[1],
+        speculateur: totalScores[2]
+      },
+      capitalRange,
+      horizon,
+      objective,
+      priorityNeed,
+      phone: phone.trim(),
+      answers: questions.map((item, idx) => {
+        const choiceIdx = choices[idx] ?? 0;
+        return {
+          step: idx + 1,
+          question: item.q,
+          choiceIndex: choiceIdx,
+          answer: item.options[choiceIdx] ?? ''
+        };
+      })
+    };
+
     const payload = {
       name: name.trim(),
       email: email.trim(),
@@ -171,35 +194,34 @@ export default function CryptoSimulator() {
       horizon,
       objective,
       priorityNeed,
+      raw_answers: rawAnswers,
       source: 'Simulateur cryptoconsult.me'
     };
 
-    // 1. Envoi au backend du site (Brevo + Relais CRM)
-    try {
-      await fetch('/api/simulateur', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-    } catch (_) {}
+    // 1. Envoi non-bloquant au backend du site (Brevo + Relais CRM + Webhook Comité Exécutif)
+    void fetch('/api/simulateur', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).catch(() => {});
 
-    // 2. Envoi direct au CRM du Dashboard Admin (CORS activé)
-    try {
-      await fetch('https://admin.cryptoconsult.me/api/crm', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: payload.name,
-          email: payload.email,
-          phone: payload.phone,
-          source: 'Simulateur cryptoconsult.me',
-          investorProfile: profileName,
-          capitalRange,
-          holdings: `Objectif : ${objective} | Horizon : ${horizon}`,
-          notes: `Priorité : ${priorityNeed}`
-        })
-      });
-    } catch (_) {}
+    // 2. Envoi direct non-bloquant au CRM du Dashboard Admin (CORS activé)
+    void fetch('https://admin.cryptoconsult.me/api/crm', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: payload.name,
+        email: payload.email,
+        phone: payload.phone,
+        source: 'Simulateur cryptoconsult.me',
+        investorProfile: profileName,
+        capitalRange,
+        holdings: `Objectif : ${objective} | Horizon : ${horizon}`,
+        notes: `Priorité : ${priorityNeed}`
+      }),
+      keepalive: true
+    }).catch(() => {});
 
     setIsSubmitting(false);
     setSubmitted(true);
