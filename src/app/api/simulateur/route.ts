@@ -6,6 +6,9 @@ export const runtime = 'nodejs';
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+    if (typeof body?.website_hp === 'string' && body.website_hp.trim().length > 0) {
+      return NextResponse.json({ success: true });
+    }
     const {
       name = 'Investisseur',
       email,
@@ -15,7 +18,8 @@ export async function POST(request: Request) {
       horizon = '1 à 3 ans',
       objective = 'Accumulation patrimoniale',
       priorityNeed = '',
-      raw_answers
+      raw_answers,
+      skipExecutiveWebhook = false
     } = body;
 
     if (!email || typeof email !== 'string' || !email.includes('@')) {
@@ -105,7 +109,7 @@ export async function POST(request: Request) {
 
     // 3. Relais serveur sécurisé vers le Comité Exécutif (admin.cryptoconsult.me/api/executive/leads/ingest)
     const executiveSecret = process.env.EXECUTIVE_WEBHOOK_SECRET;
-    if (executiveSecret) {
+    if (executiveSecret && !skipExecutiveWebhook) {
       tasks.push(
         (async () => {
           try {

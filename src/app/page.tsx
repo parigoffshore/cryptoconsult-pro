@@ -6,6 +6,7 @@ import Testimonials from '@/components/landing/testimonials';
 import SeoGeoFaqSection from '@/components/landing/SeoGeoFaqSection';
 import LeadForm from '@/components/landing/LeadForm';
 import CryptoSimulator from '@/components/landing/CryptoSimulator';
+import SovereignPulseBanner from '@/components/landing/SovereignPulseBanner';
 import InsightsCarousel from '@/components/landing/InsightsCarousel';
 import { getBlogPosts } from '@/lib/blog';
 
@@ -16,6 +17,7 @@ export default async function HomePage() {
   return (
     <div className="bg-gold-ingot text-[#0A0A0A] min-h-screen">
       <main>
+        <SovereignPulseBanner />
         <section
           id="home"
           className="relative flex min-h-[calc(100vh-5rem)] items-center px-4 sm:px-6 py-16 md:py-24 text-center"
