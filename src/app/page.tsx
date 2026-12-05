@@ -23,7 +23,7 @@ export default async function HomePage() {
 
   return (
     <div className="bg-gold-ingot text-[#0A0A0A] min-h-screen">
-      <main>
+      <main id="main-content">
         <SovereignPulseBanner />
         <section
           id="home"
@@ -31,7 +31,7 @@ export default async function HomePage() {
         >
           <div className="mx-auto w-full max-w-5xl">
             <div className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#D4AF37] shadow-lg mb-6 border border-[#D4AF37]/40">
-              <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
+              <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
               Cabinet de Conseil en Stratégie Crypto &amp; Patrimoine · Depuis 2019
             </div>
 
@@ -71,17 +71,17 @@ export default async function HomePage() {
                     className="flex items-center justify-between rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#E6C770] px-5 py-3.5 text-xs font-black uppercase tracking-wider text-[#0A0A0A] shadow-md transition hover:brightness-110"
                   >
                     <span>Tester mon Profil Investisseur</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                   <a
                     href="#insights"
                     className="flex items-center justify-between rounded-lg border border-[#D4AF37]/50 bg-[#141414] px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-[#D4AF37] transition hover:bg-[#1f1f1f]"
                   >
                     <span>Nos Notes de Recherche</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                   <div className="flex items-center gap-2 text-[11px] text-gray-400 pt-1">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
                     <span>Architecture 100% Non-Custodiale</span>
                   </div>
                 </div>
@@ -109,7 +109,7 @@ export default async function HomePage() {
                 <span className="absolute left-1/2 top-0 h-1 w-16 -translate-x-1/2 rounded-b bg-[#D4AF37]" />
                 <p className="mb-4 text-[10px] font-black uppercase tracking-[0.25em] text-[#D4AF37]">PILIER 01</p>
                 <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40">
-                  <EyeOff className="h-6 w-6 text-[#D4AF37]" />
+                  <EyeOff className="h-6 w-6 text-[#D4AF37]" aria-hidden="true" />
                 </div>
                 <h3 className="mb-3 font-headline text-2xl text-white">Confidentialité</h3>
                 <p className="text-sm leading-relaxed text-gray-300">
@@ -121,7 +121,7 @@ export default async function HomePage() {
                 <span className="absolute left-1/2 top-0 h-1 w-16 -translate-x-1/2 rounded-b bg-[#D4AF37]" />
                 <p className="mb-4 text-[10px] font-black uppercase tracking-[0.25em] text-[#D4AF37]">PILIER 02</p>
                 <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40">
-                  <Globe className="h-6 w-6 text-[#D4AF37]" />
+                  <Globe className="h-6 w-6 text-[#D4AF37]" aria-hidden="true" />
                 </div>
                 <h3 className="mb-3 font-headline text-2xl text-white">Mobilité Internationale</h3>
                 <p className="text-sm leading-relaxed text-gray-300">
@@ -133,7 +133,7 @@ export default async function HomePage() {
                 <span className="absolute left-1/2 top-0 h-1 w-16 -translate-x-1/2 rounded-b bg-[#D4AF37]" />
                 <p className="mb-4 text-[10px] font-black uppercase tracking-[0.25em] text-[#D4AF37]">PILIER 03</p>
                 <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40">
-                  <Key className="h-6 w-6 text-[#D4AF37]" />
+                  <Key className="h-6 w-6 text-[#D4AF37]" aria-hidden="true" />
                 </div>
                 <h3 className="mb-3 font-headline text-2xl text-white">Auto-Garde Souveraine</h3>
                 <p className="text-sm leading-relaxed text-gray-300">
@@ -163,13 +163,14 @@ export default async function HomePage() {
                 href="/blog"
                 className="inline-flex items-center gap-2 rounded-lg bg-[#0A0A0A] border border-[#D4AF37] px-8 py-4 text-xs font-black uppercase tracking-widest text-[#D4AF37] shadow-xl transition hover:bg-[#141414]"
               >
-                Accéder à l&apos;Intégralité des Notes du Cabinet <ArrowRight className="h-4 w-4" />
+                Accéder à l&apos;Intégralité des Notes du Cabinet <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
         </section>
 
         <section id="services" className="cv-section bg-gold-champagne px-4 sm:px-6 py-20 md:py-28 border-t border-[#0A0A0A]/15">
+          <span id="offres" className="sr-only" />
           <div className="mx-auto max-w-6xl">
             <div className="text-center">
               <span className="inline-block rounded-full bg-[#0A0A0A] px-4 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#D4AF37]">
@@ -187,7 +188,7 @@ export default async function HomePage() {
               <article className="onyx-card onyx-card-hover rounded-xl p-8 flex flex-col justify-between">
                 <div>
                   <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#D4AF37] text-[#0A0A0A] shadow-md">
-                    <BarChart3 className="h-6 w-6" />
+                    <BarChart3 className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <h3 className="mt-6 font-headline text-2xl text-white">Stratégie de Portefeuille</h3>
                   <p className="mt-3 text-sm leading-relaxed text-gray-300">
@@ -205,7 +206,7 @@ export default async function HomePage() {
               <article className="onyx-card onyx-card-hover rounded-xl p-8 flex flex-col justify-between">
                 <div>
                   <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#D4AF37] text-[#0A0A0A] shadow-md">
-                    <Shield className="h-6 w-6" />
+                    <Shield className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <h3 className="mt-6 font-headline text-2xl text-white">Sécurité &amp; Auto-Garde</h3>
                   <p className="mt-3 text-sm leading-relaxed text-gray-300">
@@ -223,7 +224,7 @@ export default async function HomePage() {
               <article className="onyx-card onyx-card-hover rounded-xl p-8 flex flex-col justify-between">
                 <div>
                   <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#D4AF37] text-[#0A0A0A] shadow-md">
-                    <Clock3 className="h-6 w-6" />
+                    <Clock3 className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <h3 className="mt-6 font-headline text-2xl text-white">Rendement DeFi &amp; Trésorerie</h3>
                   <p className="mt-3 text-sm leading-relaxed text-gray-300">
@@ -287,7 +288,7 @@ export default async function HomePage() {
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/30 bg-[#141414] px-3 py-2 text-xs font-bold text-gray-200 transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"
                   >
-                    <Linkedin className="h-4 w-4 text-[#D4AF37]" />
+                    <Linkedin className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
                     LinkedIn
                   </a>
                   <a
@@ -296,7 +297,7 @@ export default async function HomePage() {
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/30 bg-[#141414] px-3 py-2 text-xs font-bold text-gray-200 transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"
                   >
-                    <Twitter className="h-4 w-4 text-[#D4AF37]" />
+                    <Twitter className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
                     X (@ParigOffshore)
                   </a>
                   <a
@@ -305,7 +306,7 @@ export default async function HomePage() {
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/30 bg-[#141414] px-3 py-2 text-xs font-bold text-gray-200 transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"
                   >
-                    <Instagram className="h-4 w-4 text-[#D4AF37]" />
+                    <Instagram className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
                     Instagram (@Coinaisseur)
                   </a>
                 </div>
@@ -329,7 +330,7 @@ export default async function HomePage() {
                     href="#reservation"
                     className="inline-flex items-center gap-2 rounded-lg bg-[#D4AF37] px-6 py-3.5 text-xs font-black uppercase tracking-wider text-[#0A0A0A] shadow-lg transition hover:brightness-110"
                   >
-                    Réserver ma consultation gratuite <ArrowRight className="h-4 w-4" />
+                    Réserver ma consultation gratuite <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -368,7 +369,7 @@ export default async function HomePage() {
             </p>
             <p className="text-[11px] text-gray-400 mt-1">© 2026 CryptoConsult Pro · Cabinet de Conseil en Stratégie Crypto &amp; Souveraineté Financière</p>
           </div>
-          <div className="flex flex-wrap items-center gap-6">
+          <nav aria-label="Navigation pied de page" className="flex flex-wrap items-center gap-6">
             <Link href="/services/securite-ledger-auto-garde" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">Sécurité Ledger</Link>
             <Link href="/services/consultant-defi-rendement" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">Consultant DeFi</Link>
             <Link href="/services/conseil-crypto-ile-maurice" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">Île Maurice (17 000 Rs)</Link>
@@ -380,7 +381,7 @@ export default async function HomePage() {
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-xs text-gray-300 transition-colors hover:text-[#D4AF37]"
             >
-              <Linkedin className="h-3.5 w-3.5 text-[#D4AF37]" />
+              <Linkedin className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
               LinkedIn
             </a>
             <a
@@ -389,7 +390,7 @@ export default async function HomePage() {
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-xs text-gray-300 transition-colors hover:text-[#D4AF37]"
             >
-              <Twitter className="h-3.5 w-3.5 text-[#D4AF37]" />
+              <Twitter className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
               X
             </a>
             <a
@@ -398,10 +399,10 @@ export default async function HomePage() {
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-xs text-gray-300 transition-colors hover:text-[#D4AF37]"
             >
-              <Instagram className="h-3.5 w-3.5 text-[#D4AF37]" />
+              <Instagram className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
               Instagram
             </a>
-          </div>
+          </nav>
         </div>
       </footer>
     </div>

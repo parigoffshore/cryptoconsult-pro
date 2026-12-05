@@ -17,7 +17,7 @@ function SimulatorSkeleton() {
           </p>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/15 border border-[#10B981]/40 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#10B981]">
-          <Coins className="h-3.5 w-3.5" />
+          <Coins className="h-3.5 w-3.5" aria-hidden="true" />
           Initialisation...
         </span>
       </div>

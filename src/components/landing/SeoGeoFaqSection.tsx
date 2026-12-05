@@ -123,7 +123,7 @@ export default function SeoGeoFaqSection() {
       <div className="mx-auto max-w-5xl">
         <div className="text-center mb-12">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-4 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#D4AF37]">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#D4AF37]" /> Questions Fréquentes · Clarté &amp; Transparence
+            <ShieldCheck className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" /> Questions Fréquentes · Clarté &amp; Transparence
           </span>
           <h2 className="mt-3 font-headline text-3xl sm:text-5xl font-bold text-[#0A0A0A]">
             Comprendre notre Accompagnement Crypto &amp; DeFi
@@ -138,7 +138,7 @@ export default function SeoGeoFaqSection() {
             <article key={idx} className="onyx-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <div className="flex items-start gap-3 mb-3">
-                  <HelpCircle className="h-5 w-5 text-[#D4AF37] shrink-0 mt-0.5" />
+                  <HelpCircle className="h-5 w-5 text-[#D4AF37] shrink-0 mt-0.5" aria-hidden="true" />
                   <h3 className="font-headline text-lg sm:text-xl text-white leading-snug">
                     {item.q}
                   </h3>

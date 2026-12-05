@@ -156,7 +156,7 @@ export default function InsightsCarousel({ posts }: { posts: CarouselPost[] }) {
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent opacity-70" />
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 rounded-md bg-[#0A0A0A]/90 border border-[#D4AF37]/60 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#D4AF37]">
-                <ShieldCheck className="h-3.5 w-3.5" /> Note Stratégique #{activeIndex + 1} / {items.length}
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> Note Stratégique #{activeIndex + 1} / {items.length}
               </span>
               <span className="rounded-md bg-[#D4AF37] px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#0A0A0A] shadow">
                 Lecture 4 min
@@ -169,11 +169,11 @@ export default function InsightsCarousel({ posts }: { posts: CarouselPost[] }) {
             <div>
               <div className="flex items-center justify-between gap-2 text-xs text-gray-400 mb-4">
                 <span className="inline-flex items-center gap-1.5 font-bold uppercase tracking-widest text-[#D4AF37]">
-                  <BookOpen className="h-3.5 w-3.5" />
+                  <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                   {currentPost.metadata?.categories?.[0] || 'Note de Recherche Macro'}
                 </span>
                 <span className="flex items-center gap-1 text-[11px]">
-                  <Calendar className="h-3 w-3 text-[#D4AF37]" />
+                  <Calendar className="h-3 w-3 text-[#D4AF37]" aria-hidden="true" />
                   {currentPost.metadata?.date}
                 </span>
               </div>
@@ -194,7 +194,7 @@ export default function InsightsCarousel({ posts }: { posts: CarouselPost[] }) {
                 href={`/blog/${currentPost.slug}`}
                 className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#E6C770] px-5 py-3 text-xs font-black uppercase tracking-wider text-[#0A0A0A] shadow-md transition hover:brightness-110"
               >
-                Consulter la Note Complète <ArrowRight className="h-4 w-4" />
+                Consulter la Note Complète <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
               {/* CONTRÔLES DU CARROUSEL */}
@@ -205,7 +205,7 @@ export default function InsightsCarousel({ posts }: { posts: CarouselPost[] }) {
                   aria-label="Note précédente"
                   className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#D4AF37]/40 bg-[#141414] text-[#D4AF37] transition hover:bg-[#D4AF37] hover:text-[#0A0A0A]"
                 >
-                  <ChevronLeft className="h-4 w-4" />
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <div className="flex items-center gap-1.5 px-2">
                   {items.map((_, idx) => (
@@ -214,6 +214,7 @@ export default function InsightsCarousel({ posts }: { posts: CarouselPost[] }) {
                       type="button"
                       onClick={() => setActiveIndex(idx)}
                       aria-label={`Aller à la note ${idx + 1}`}
+                      aria-current={idx === activeIndex ? 'true' : undefined}
                       className={
                         idx === activeIndex
                           ? "h-2 w-6 rounded-full bg-[#D4AF37] transition-all"
@@ -228,7 +229,7 @@ export default function InsightsCarousel({ posts }: { posts: CarouselPost[] }) {
                   aria-label="Note suivante"
                   className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#D4AF37]/40 bg-[#141414] text-[#D4AF37] transition hover:bg-[#D4AF37] hover:text-[#0A0A0A]"
                 >
-                  <ChevronRight className="h-4 w-4" />
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -266,11 +267,11 @@ export default function InsightsCarousel({ posts }: { posts: CarouselPost[] }) {
                   <p className="text-[10px] font-bold uppercase tracking-widest text-[#D4AF37]">
                     {post.metadata?.date} · Dossier Stratégique
                   </p>
-                  <h4 className="mt-1 font-headline text-sm sm:text-base font-bold text-white group-hover:text-[#D4AF37] transition-colors line-clamp-2">
+                  <h3 className="mt-1 font-headline text-sm sm:text-base font-bold text-white group-hover:text-[#D4AF37] transition-colors line-clamp-2">
                     {post.metadata?.title}
-                  </h4>
+                  </h3>
                 </div>
-                <ArrowRight className="h-4 w-4 text-[#D4AF37] shrink-0 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="h-4 w-4 text-[#D4AF37] shrink-0 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
               </Link>
             );
           })}

@@ -58,7 +58,7 @@ export default function LeadForm() {
           download="Le_Plan_d_Accumulation_Souveraine_CryptoConsultPro.pdf"
           className="inline-flex items-center justify-center gap-2 w-full text-center bg-gradient-to-r from-[#D4AF37] to-[#E6C770] text-[#0A0A0A] font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-lg shadow-lg hover:brightness-110 transition"
         >
-          <Download className="h-4 w-4" /> Télécharger « Le Plan d&apos;Accumulation Souveraine » (PDF)
+          <Download className="h-4 w-4" aria-hidden="true" /> Télécharger « Le Plan d&apos;Accumulation Souveraine » (PDF)
         </a>
       </div>
     );
@@ -71,6 +71,8 @@ export default function LeadForm() {
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="Votre email professionnel..."
+        aria-label="Votre email professionnel"
+        autoComplete="email"
         required
         className="flex-1 px-4 py-3 bg-[#141414] border border-[#D4AF37]/40 rounded-lg text-xs text-white placeholder-gray-400 focus:outline-none focus:border-[#D4AF37]"
         disabled={isLoading}
@@ -82,7 +84,7 @@ export default function LeadForm() {
       >
         {isLoading ? 'Envoi...' : 'Recevoir l’Ebook'}
       </button>
-      {error && <p className="text-red-400 text-xs mt-1">{error}</p>}
+      {error && <p role="alert" className="text-red-400 text-xs mt-1">{error}</p>}
     </form>
   );
 }

@@ -48,6 +48,7 @@ export default function SovereignPulseBanner() {
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <div className="flex items-center gap-2 font-black uppercase tracking-[0.2em] text-[#D4AF37]">
             <span
+              aria-hidden="true"
               className={`h-2 w-2 rounded-full ${
                 isLive ? 'bg-[#10B981] animate-pulse' : 'bg-[#D4AF37]'
               }`}
@@ -64,7 +65,7 @@ export default function SovereignPulseBanner() {
               href="#simulateur"
               className="inline-flex items-center gap-1 font-bold text-[#D4AF37] hover:underline"
             >
-              Simuler mon allocation <ArrowRight className="h-3 w-3" />
+              Simuler mon allocation <ArrowRight className="h-3 w-3" aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -74,7 +75,7 @@ export default function SovereignPulseBanner() {
           <div className="min-h-[62px] rounded-xl border border-white/10 bg-[#0E0E12] px-3.5 py-2.5">
             <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-gray-400">
               <span>Régime BTC 4H (BRC V2)</span>
-              <Activity className="h-3.5 w-3.5 text-[#D4AF37]" />
+              <Activity className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
             </div>
             <div className="mt-1 flex items-center gap-2">
               <span
@@ -97,9 +98,9 @@ export default function SovereignPulseBanner() {
             <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-gray-400">
               <span>Flux ETF Spot US (BTC)</span>
               {etfPositive ? (
-                <TrendingUp className="h-3.5 w-3.5 text-[#10B981]" />
+                <TrendingUp className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
               ) : (
-                <TrendingDown className="h-3.5 w-3.5 text-[#D4AF37]" />
+                <TrendingDown className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
               )}
             </div>
             <div className="mt-1 flex items-baseline justify-between gap-2">
@@ -120,7 +121,7 @@ export default function SovereignPulseBanner() {
           <div className="min-h-[62px] rounded-xl border border-white/10 bg-[#0E0E12] px-3.5 py-2.5">
             <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-gray-400">
               <span>Yield Stablecoin Blue-Chip</span>
-              <Coins className="h-3.5 w-3.5 text-[#10B981]" />
+              <Coins className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
             </div>
             <div className="mt-1 flex items-baseline justify-between gap-2">
               <span className="text-xs sm:text-sm font-black text-[#10B981]">
@@ -136,14 +137,14 @@ export default function SovereignPulseBanner() {
           <div className="min-h-[62px] rounded-xl border border-[#D4AF37]/30 bg-[#14141C] px-3.5 py-2.5">
             <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#D4AF37]">
               <span>Meilleur Taux Fixe Pendle</span>
-              <Lock className="h-3.5 w-3.5 text-[#D4AF37]" />
+              <Lock className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
             </div>
             <div className="mt-1 flex items-baseline justify-between gap-2">
               <span className="text-xs sm:text-sm font-black text-[#D4AF37]">
                 {formatPct(pulse.yields.bestFixedPendle?.apyTotal)}
               </span>
               <span className="inline-flex items-center gap-1 text-[11px] text-gray-300 truncate">
-                <ShieldCheck className="h-3 w-3 text-[#10B981] shrink-0" />
+                <ShieldCheck className="h-3 w-3 text-[#10B981] shrink-0" aria-hidden="true" />
                 {pulse.yields.bestFixedPendle?.symbol || 'Non-Custodial PT'}
               </span>
             </div>

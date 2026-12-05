@@ -96,10 +96,11 @@ export default function Testimonials() {
                 className="onyx-card rounded-xl p-8 flex flex-col justify-between"
               >
                 <div>
-                  <div className="mb-4 flex gap-1">
+                  <div className="mb-4 flex gap-1" role="img" aria-label="Note 5 sur 5">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <span
                         key={i}
+                        aria-hidden="true"
                         className="h-3.5 w-3.5 bg-[#D4AF37]"
                         style={{
                           clipPath:
@@ -132,7 +133,7 @@ export default function Testimonials() {
               onClick={goPrev}
               className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0A0A0A] text-[#D4AF37] shadow-md transition hover:scale-105"
             >
-              <ChevronLeft className="h-5 w-5" />
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
 
             <div className="flex items-center gap-2">
@@ -141,6 +142,7 @@ export default function Testimonials() {
                   key={dot}
                   type="button"
                   aria-label={`Aller au slide ${dot + 1}`}
+                  aria-current={dot === currentIndex ? 'true' : undefined}
                   onClick={() => setCurrentIndex(dot)}
                   className={
                     dot === currentIndex
@@ -157,7 +159,7 @@ export default function Testimonials() {
               onClick={goNext}
               className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0A0A0A] text-[#D4AF37] shadow-md transition hover:scale-105"
             >
-              <ChevronRight className="h-5 w-5" />
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
         </div>

@@ -242,7 +242,7 @@ export default function CryptoSimulator() {
       <div className="onyx-card mx-auto max-w-4xl rounded-2xl p-6 sm:p-10 space-y-6 border-2 border-[#D4AF37] bg-[#0A0A0B]">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37] px-3.5 py-1 text-[10px] font-black uppercase tracking-widest text-[#D4AF37]">
-            <ShieldCheck className="h-3.5 w-3.5" /> {profileMeta.badge}
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> {profileMeta.badge}
           </span>
           <span className="text-xs text-gray-400">
             Synthèse préparée pour <strong className="text-white">{firstName}</strong> · Capital{' '}
@@ -313,7 +313,7 @@ export default function CryptoSimulator() {
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#10B981]">
-              <CheckCircle2 className="h-4 w-4" /> Offre Recommandée pour votre Palier
+              <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Offre Recommandée pour votre Palier
             </div>
             <span className="rounded-full bg-[#D4AF37] px-3 py-0.5 text-[11px] font-black text-[#0A0A0B]">
               {submissionResult.recommendedOffer.shortLabel}
@@ -333,14 +333,14 @@ export default function CryptoSimulator() {
               rel="noopener noreferrer"
               className="flex-1 min-w-[240px] py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#F3E0A2] text-[#0A0A0B] font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl hover:brightness-110 transition"
             >
-              <Calendar className="h-4 w-4" /> Réserver mon Appel Stratégique (Pré-rempli)
+              <Calendar className="h-4 w-4" aria-hidden="true" /> Réserver mon Appel Stratégique (Pré-rempli)
             </a>
             <a
               href={profileMeta.pdfUrl}
               download
               className="py-3.5 px-5 rounded-xl border border-[#D4AF37]/60 bg-[#0A0A0B] text-[#D4AF37] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-[#14141C]"
             >
-              <Download className="h-4 w-4" /> Plan PDF ({profileMeta.pdfLabel})
+              <Download className="h-4 w-4" aria-hidden="true" /> Plan PDF ({profileMeta.pdfLabel})
             </a>
           </div>
         </div>
@@ -364,7 +364,7 @@ export default function CryptoSimulator() {
           </p>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/15 border border-[#10B981]/40 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#10B981]">
-          <Coins className="h-3.5 w-3.5" />
+          <Coins className="h-3.5 w-3.5" aria-hidden="true" />
           {isLivePulse ? `APY Live ${avgBluechipApy.toFixed(1).replace('.', ',')} %` : 'Taux Indicatif Live'}
         </span>
       </div>
@@ -433,7 +433,7 @@ export default function CryptoSimulator() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-headline text-lg text-white">{item.label}</span>
-                    {selected && <CheckCircle2 className="h-4 w-4 text-[#D4AF37]" />}
+                    {selected && <CheckCircle2 className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />}
                   </div>
                   <p className="text-xs font-bold text-[#D4AF37] mt-0.5">{item.subtitle}</p>
                 </button>
@@ -445,10 +445,11 @@ export default function CryptoSimulator() {
         {/* Sélecteurs compacts Horizon & Objectif */}
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">
+            <label htmlFor="sim-horizon" className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">
               Horizon d&apos;investissement
             </label>
             <select
+              id="sim-horizon"
               value={horizon}
               onChange={(e) => setHorizon(e.target.value)}
               className="w-full rounded-xl border border-white/15 bg-[#0E0E12] px-3.5 py-2.5 text-xs text-white focus:border-[#D4AF37] focus:outline-none"
@@ -461,10 +462,11 @@ export default function CryptoSimulator() {
             </select>
           </div>
           <div>
-            <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">
+            <label htmlFor="sim-objective" className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">
               Objectif principal
             </label>
             <select
+              id="sim-objective"
               value={objective}
               onChange={(e) => setObjective(e.target.value)}
               className="w-full rounded-xl border border-white/15 bg-[#0E0E12] px-3.5 py-2.5 text-xs text-white focus:border-[#D4AF37] focus:outline-none"
@@ -556,9 +558,9 @@ export default function CryptoSimulator() {
             onClick={() => setShowGate(true)}
             className="w-full rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C770] p-4 text-xs sm:text-sm font-black text-[#0A0A0B] uppercase tracking-wider shadow-xl transition hover:brightness-110 flex items-center justify-center gap-2"
           >
-            <Sparkles className="h-4 w-4" />
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
             <span>Débloquer mon Plan d&apos;Allocation + La Gazette Économique</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         ) : (
           <form
@@ -567,7 +569,7 @@ export default function CryptoSimulator() {
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#D4AF37]">
-                <Lock className="h-3.5 w-3.5" /> Recevez votre Synthèse &amp; Feuille de Route
+                <Lock className="h-3.5 w-3.5" aria-hidden="true" /> Recevez votre Synthèse &amp; Feuille de Route
               </div>
               <span className="text-[11px] text-gray-400">
                 Offre estimée : {localOffer.shortLabel}
@@ -575,7 +577,7 @@ export default function CryptoSimulator() {
             </div>
 
             {/* Honeypot anti-spam caché */}
-            <div className="hidden" aria-hidden="true">
+            <div hidden>
               <label htmlFor="website_hp">Site web</label>
               <input
                 id="website_hp"
@@ -594,6 +596,8 @@ export default function CryptoSimulator() {
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 placeholder="Votre Prénom *"
+                aria-label="Votre prénom"
+                autoComplete="given-name"
                 maxLength={80}
                 className="w-full rounded-xl border border-[#D4AF37]/40 bg-[#14141C] p-3.5 text-sm text-white placeholder-gray-400 focus:border-[#D4AF37] focus:outline-none"
                 required
@@ -603,6 +607,8 @@ export default function CryptoSimulator() {
                 value={whatsapp}
                 onChange={(e) => setWhatsapp(e.target.value)}
                 placeholder="WhatsApp (Optionnel)"
+                aria-label="Votre numéro WhatsApp"
+                autoComplete="tel"
                 maxLength={40}
                 className="w-full rounded-xl border border-white/15 bg-[#14141C] p-3.5 text-sm text-white placeholder-gray-400 focus:border-[#D4AF37] focus:outline-none"
               />
@@ -613,6 +619,8 @@ export default function CryptoSimulator() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Votre adresse email *"
+              aria-label="Votre adresse email"
+              autoComplete="email"
               maxLength={160}
               className="w-full rounded-xl border border-[#D4AF37]/40 bg-[#14141C] p-3.5 text-sm text-white placeholder-gray-400 focus:border-[#D4AF37] focus:outline-none"
               required
@@ -631,7 +639,7 @@ export default function CryptoSimulator() {
             </label>
 
             {formError && (
-              <p className="text-xs font-bold text-red-400">{formError}</p>
+              <p role="alert" className="text-xs font-bold text-red-400">{formError}</p>
             )}
 
             <button
