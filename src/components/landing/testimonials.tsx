@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const testimonials = [
@@ -41,19 +41,40 @@ const slides = [
 
 export default function Testimonials() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { rootMargin: "100px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isVisible) return;
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % 2);
     }, 5000);
     return () => clearInterval(timer);
-  }, []);
+  }, [isVisible]);
 
   const goPrev = () => setCurrentIndex((prev) => (prev - 1 + 2) % 2);
   const goNext = () => setCurrentIndex((prev) => (prev + 1) % 2);
 
   return (
-    <section id="testimonials" className="bg-gold-champagne py-20 md:py-28 border-t border-[#0A0A0A]/15">
+    <section
+      ref={sectionRef}
+      id="testimonials"
+      className="cv-section bg-gold-champagne py-20 md:py-28 border-t border-[#0A0A0A]/15"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="text-center">
           <span className="inline-block rounded-full bg-[#0A0A0A] px-4 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#D4AF37]">

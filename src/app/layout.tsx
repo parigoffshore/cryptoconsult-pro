@@ -8,12 +8,16 @@ import Header from '@/components/landing/header';
 const ptSans = PT_Sans({
   subsets: ['latin'],
   weight: ['400', '700'],
+  display: 'swap',
+  adjustFontFallback: true,
   variable: '--font-pt-sans',
 });
 
 const playfairDisplay = Playfair_Display({
   subsets: ['latin'],
-  weight: '700',
+  weight: ['700'],
+  display: 'swap',
+  adjustFontFallback: true,
   variable: '--font-playfair-display',
 });
 

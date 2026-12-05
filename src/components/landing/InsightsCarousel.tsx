@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight, BookOpen, Calendar, ShieldCheck } from 'lucide-react';
 
@@ -87,14 +87,30 @@ export default function InsightsCarousel({ posts }: { posts: CarouselPost[] }) {
   const items = (posts || []).slice(0, 6);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (items.length <= 1 || isPaused) return;
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { rootMargin: '100px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (items.length <= 1 || isPaused || !isVisible) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % items.length);
     }, 6000);
     return () => clearInterval(timer);
-  }, [items.length, isPaused]);
+  }, [items.length, isPaused, isVisible]);
 
   if (items.length === 0) return null;
 
@@ -115,6 +131,7 @@ export default function InsightsCarousel({ posts }: { posts: CarouselPost[] }) {
 
   return (
     <div
+      ref={containerRef}
       className="mx-auto max-w-6xl"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -130,6 +147,10 @@ export default function InsightsCarousel({ posts }: { posts: CarouselPost[] }) {
             <img
               src={coverSrc}
               alt={currentPost.metadata?.title || 'Note de Recherche Crypto Consult Pro'}
+              width={800}
+              height={450}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent opacity-70" />
@@ -234,6 +255,10 @@ export default function InsightsCarousel({ posts }: { posts: CarouselPost[] }) {
                   <img
                     src={thumbSrc}
                     alt={post.metadata?.title || 'Publication'}
+                    width={112}
+                    height={80}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 </div>

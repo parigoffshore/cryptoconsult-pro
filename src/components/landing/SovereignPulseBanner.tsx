@@ -71,7 +71,7 @@ export default function SovereignPulseBanner() {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
           {/* 1. Régime BTC 4H (BRC V2) */}
-          <div className="rounded-xl border border-white/10 bg-[#0E0E12] px-3.5 py-2.5">
+          <div className="min-h-[62px] rounded-xl border border-white/10 bg-[#0E0E12] px-3.5 py-2.5">
             <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-gray-400">
               <span>Régime BTC 4H (BRC V2)</span>
               <Activity className="h-3.5 w-3.5 text-[#D4AF37]" />
@@ -93,7 +93,7 @@ export default function SovereignPulseBanner() {
           </div>
 
           {/* 2. Flux ETF Spot US (BTC) */}
-          <div className="rounded-xl border border-white/10 bg-[#0E0E12] px-3.5 py-2.5">
+          <div className="min-h-[62px] rounded-xl border border-white/10 bg-[#0E0E12] px-3.5 py-2.5">
             <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-gray-400">
               <span>Flux ETF Spot US (BTC)</span>
               {etfPositive ? (
@@ -117,7 +117,7 @@ export default function SovereignPulseBanner() {
           </div>
 
           {/* 3. Yield Stablecoin Blue-Chip */}
-          <div className="rounded-xl border border-white/10 bg-[#0E0E12] px-3.5 py-2.5">
+          <div className="min-h-[62px] rounded-xl border border-white/10 bg-[#0E0E12] px-3.5 py-2.5">
             <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-gray-400">
               <span>Yield Stablecoin Blue-Chip</span>
               <Coins className="h-3.5 w-3.5 text-[#10B981]" />
@@ -133,7 +133,7 @@ export default function SovereignPulseBanner() {
           </div>
 
           {/* 4. Meilleur Taux Fixe Pendle */}
-          <div className="rounded-xl border border-[#D4AF37]/30 bg-[#14141C] px-3.5 py-2.5">
+          <div className="min-h-[62px] rounded-xl border border-[#D4AF37]/30 bg-[#14141C] px-3.5 py-2.5">
             <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#D4AF37]">
               <span>Meilleur Taux Fixe Pendle</span>
               <Lock className="h-3.5 w-3.5 text-[#D4AF37]" />

@@ -120,50 +120,70 @@ export const FALLBACK_MARKET_PULSE: MarketPulsePayload = {
     'Données on-chain et institutionnelles indicatives — Stratégies 100% non-custodiales.',
 };
 
+let cachedPulseResult: { data: MarketPulsePayload; isLive: boolean; fetchedAt: number } | null = null;
+let inFlightPulsePromise: Promise<{ data: MarketPulsePayload; isLive: boolean }> | null = null;
+const PULSE_CACHE_TTL_MS = 60_000;
+
 export async function fetchMarketPulse(): Promise<{
   data: MarketPulsePayload;
   isLive: boolean;
 }> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 3000);
-
-  try {
-    const res = await fetch(`${PULSE_API_BASE}/api/public/market-pulse`, {
-      method: 'GET',
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    });
-    if (!res.ok) {
-      return { data: FALLBACK_MARKET_PULSE, isLive: false };
-    }
-    const json = (await res.json()) as Partial<MarketPulsePayload>;
-    if (!json || typeof json !== 'object' || !json.yields) {
-      return { data: FALLBACK_MARKET_PULSE, isLive: false };
-    }
-    return {
-      data: {
-        ...FALLBACK_MARKET_PULSE,
-        ...json,
-        sovereignRegime: {
-          ...FALLBACK_MARKET_PULSE.sovereignRegime,
-          ...(json.sovereignRegime || {}),
-        },
-        etfBtc: {
-          ...FALLBACK_MARKET_PULSE.etfBtc,
-          ...(json.etfBtc || {}),
-        },
-        yields: {
-          ...FALLBACK_MARKET_PULSE.yields,
-          ...(json.yields || {}),
-        },
-      },
-      isLive: !json.degraded,
-    };
-  } catch {
-    return { data: FALLBACK_MARKET_PULSE, isLive: false };
-  } finally {
-    clearTimeout(timer);
+  if (cachedPulseResult && Date.now() - cachedPulseResult.fetchedAt < PULSE_CACHE_TTL_MS) {
+    return { data: cachedPulseResult.data, isLive: cachedPulseResult.isLive };
   }
+  if (inFlightPulsePromise) {
+    return inFlightPulsePromise;
+  }
+
+  inFlightPulsePromise = (async () => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3000);
+
+    try {
+      const fetchInit: RequestInit & { priority?: 'low' | 'high' | 'auto' } = {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        signal: controller.signal,
+        priority: 'low',
+      };
+      const res = await fetch(`${PULSE_API_BASE}/api/public/market-pulse`, fetchInit);
+      if (!res.ok) {
+        return { data: FALLBACK_MARKET_PULSE, isLive: false };
+      }
+      const json = (await res.json()) as Partial<MarketPulsePayload>;
+      if (!json || typeof json !== 'object' || !json.yields) {
+        return { data: FALLBACK_MARKET_PULSE, isLive: false };
+      }
+      const result = {
+        data: {
+          ...FALLBACK_MARKET_PULSE,
+          ...json,
+          sovereignRegime: {
+            ...FALLBACK_MARKET_PULSE.sovereignRegime,
+            ...(json.sovereignRegime || {}),
+          },
+          etfBtc: {
+            ...FALLBACK_MARKET_PULSE.etfBtc,
+            ...(json.etfBtc || {}),
+          },
+          yields: {
+            ...FALLBACK_MARKET_PULSE.yields,
+            ...(json.yields || {}),
+          },
+        },
+        isLive: !json.degraded,
+      };
+      cachedPulseResult = { ...result, fetchedAt: Date.now() };
+      return result;
+    } catch {
+      return { data: FALLBACK_MARKET_PULSE, isLive: false };
+    } finally {
+      clearTimeout(timer);
+      inFlightPulsePromise = null;
+    }
+  })();
+
+  return inFlightPulsePromise;
 }
 
 export function computeClientAllocationPlan(

@@ -125,6 +125,11 @@ export default function Blog({ posts }: BlogProps) {
                   <img
                     src={imgSrc}
                     alt={anyMeta.title || 'Analyse'}
+                    width={600}
+                    height={320}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={idx === 0 ? 'high' : undefined}
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>

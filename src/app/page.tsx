@@ -1,14 +1,21 @@
-import Script from 'next/script';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
 import { BarChart3, Clock3, Shield, EyeOff, Globe, Key, Linkedin, Twitter, Instagram, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
-import Testimonials from '@/components/landing/testimonials';
 import SeoGeoFaqSection from '@/components/landing/SeoGeoFaqSection';
 import LeadForm from '@/components/landing/LeadForm';
-import CryptoSimulator from '@/components/landing/CryptoSimulator';
+import LazyCryptoSimulator from '@/components/landing/LazyCryptoSimulator';
+import LazyCalendlyWidget from '@/components/landing/LazyCalendlyWidget';
 import SovereignPulseBanner from '@/components/landing/SovereignPulseBanner';
-import InsightsCarousel from '@/components/landing/InsightsCarousel';
 import { getBlogPosts } from '@/lib/blog';
+
+const InsightsCarousel = dynamic(() => import('@/components/landing/InsightsCarousel'), {
+  loading: () => <div className="mx-auto max-w-6xl min-h-[520px] rounded-2xl bg-[#0A0A0A]/60 animate-pulse" />,
+});
+
+const Testimonials = dynamic(() => import('@/components/landing/testimonials'), {
+  loading: () => <section className="bg-gold-champagne py-20 md:py-28 min-h-[480px]" />,
+});
 
 export default async function HomePage() {
   const allPosts = await getBlogPosts();
@@ -83,7 +90,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section id="piliers" className="bg-gold-champagne px-4 sm:px-6 py-20 md:py-28 border-t border-[#0A0A0A]/15">
+        <section id="piliers" className="cv-section bg-gold-champagne px-4 sm:px-6 py-20 md:py-28 border-t border-[#0A0A0A]/15">
           <div className="mx-auto max-w-6xl">
             <div className="text-center">
               <span className="inline-block rounded-full bg-[#0A0A0A] px-4 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#D4AF37]">
@@ -137,7 +144,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section id="insights" className="bg-gold-ingot px-4 sm:px-6 py-20 md:py-28 border-t border-[#0A0A0A]/15">
+        <section id="insights" className="cv-section bg-gold-ingot px-4 sm:px-6 py-20 md:py-28 border-t border-[#0A0A0A]/15">
           <div className="mx-auto max-w-6xl">
             <div className="text-center mb-12">
               <span className="inline-block rounded-full bg-[#0A0A0A] px-4 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#D4AF37]">
@@ -162,7 +169,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section id="services" className="bg-gold-champagne px-4 sm:px-6 py-20 md:py-28 border-t border-[#0A0A0A]/15">
+        <section id="services" className="cv-section bg-gold-champagne px-4 sm:px-6 py-20 md:py-28 border-t border-[#0A0A0A]/15">
           <div className="mx-auto max-w-6xl">
             <div className="text-center">
               <span className="inline-block rounded-full bg-[#0A0A0A] px-4 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#D4AF37]">
@@ -234,7 +241,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section id="simulateur" className="bg-gold-ingot px-4 sm:px-6 py-20 md:py-28 border-t border-[#0A0A0A]/15">
+        <section id="simulateur" className="cv-section bg-gold-ingot px-4 sm:px-6 py-20 md:py-28 border-t border-[#0A0A0A]/15">
           <div className="mx-auto max-w-6xl">
             <div className="text-center mb-10">
               <span className="inline-block rounded-full bg-[#0A0A0A] px-4 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#D4AF37] mb-3">
@@ -247,11 +254,11 @@ export default async function HomePage() {
                 Avant toute prise de position, identifiez votre tolérance au risque et recevez gratuitement par email votre stratégie d&apos;allocation personnalisée.
               </p>
             </div>
-            <CryptoSimulator />
+            <LazyCryptoSimulator />
           </div>
         </section>
 
-        <section id="team" className="bg-gold-champagne px-4 sm:px-6 py-20 md:py-28 border-t border-[#0A0A0A]/15">
+        <section id="team" className="cv-section bg-gold-champagne px-4 sm:px-6 py-20 md:py-28 border-t border-[#0A0A0A]/15">
           <div className="mx-auto max-w-5xl">
             <div className="text-center mb-12">
               <span className="inline-block rounded-full bg-[#0A0A0A] px-4 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#D4AF37]">
@@ -265,13 +272,13 @@ export default async function HomePage() {
             <div className="onyx-card rounded-2xl p-8 md:p-12 grid items-center gap-10 md:grid-cols-[240px_1fr]">
               <div>
                 <Image
-                  src="/profil-david.png"
+                  src="/profil-david.webp"
                   alt="David Birota - CryptoConsult Pro"
-                  width={400}
-                  height={533}
-                  className="w-full rounded-xl border-2 border-[#D4AF37]/60 object-cover shadow-xl"
-                  priority
-                  unoptimized
+                  width={800}
+                  height={436}
+                  sizes="(max-width: 768px) 100vw, 240px"
+                  loading="lazy"
+                  className="w-full h-auto rounded-xl border-2 border-[#D4AF37]/60 object-cover shadow-xl"
                 />
                 <div className="flex flex-col gap-2.5 mt-5">
                   <a
@@ -334,7 +341,7 @@ export default async function HomePage() {
 
         <SeoGeoFaqSection />
 
-        <section id="reservation" className="bg-gold-ingot px-4 sm:px-6 py-20 md:py-28 border-t border-[#0A0A0A]/15">
+        <section id="reservation" className="cv-section bg-gold-ingot px-4 sm:px-6 py-20 md:py-28 border-t border-[#0A0A0A]/15">
           <div className="mx-auto max-w-6xl">
             <div className="text-center">
               <span className="inline-block rounded-full bg-[#0A0A0A] px-4 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#D4AF37]">
@@ -348,15 +355,8 @@ export default async function HomePage() {
               </p>
             </div>
 
-            <div className="onyx-card mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl p-4 sm:p-8">
-              <div
-                className="calendly-inline-widget overflow-hidden rounded-xl"
-                data-url="https://calendly.com/davidcrypto507/30min?background_color=0a0a0a&text_color=f8fafc&primary_color=d4af37"
-                style={{ minWidth: '320px', height: '700px' }}
-              />
-            </div>
+            <LazyCalendlyWidget />
           </div>
-          <Script src="https://assets.calendly.com/assets/external/widget.js" strategy="lazyOnload" />
         </section>
       </main>
 

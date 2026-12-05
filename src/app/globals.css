@@ -7,14 +7,26 @@ html {
 }
 
 body {
-  font-family: 'PT Sans', sans-serif;
+  font-family: var(--font-pt-sans), system-ui, -apple-system, sans-serif;
+  font-size-adjust: from-font;
   top: 0 !important;
   background-color: #D4AF37;
   background-image:
     radial-gradient(circle at 50% 0%, rgba(255, 248, 220, 0.55) 0%, transparent 65%),
     linear-gradient(135deg, #DEC06B 0%, #D4AF37 28%, #F4E3AC 50%, #C59B27 78%, #A37C1A 100%);
-  background-attachment: fixed;
   color: #0A0A0A;
+}
+
+@media (min-width: 1024px) {
+  body {
+    background-attachment: fixed;
+  }
+}
+
+/* Defer rendering workload for strictly below-the-fold sections */
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
 }
 
 /* Hide Google Translate original widget */
