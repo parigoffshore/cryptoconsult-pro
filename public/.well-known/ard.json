@@ -1,0 +1,147 @@
+{
+  "$schema": "https://agenticresourcediscovery.org/schemas/ard.json",
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "CryptoConsult Pro — David Birota",
+    "identifier": "cryptoconsult.me"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:cryptoconsult.me:llms-index:guide",
+      "displayName": "CryptoConsult Pro — Index LLMs.txt",
+      "type": "text/markdown",
+      "url": "https://cryptoconsult.me/llms.txt",
+      "description": "Index officiel des services de conseil patrimonial crypto, auto-garde non-custodiale, simulateur gratuit et notes de recherche de CryptoConsult Pro.",
+      "capabilities": [
+        "MarkdownDiscovery",
+        "AdvisoryOverview",
+        "ServiceCatalog"
+      ],
+      "tags": [
+        "cryptoconsult",
+        "llms-txt",
+        "bitcoin",
+        "auto-garde",
+        "patrimoine"
+      ],
+      "representativeQueries": [
+        "Quels sont les services et tarifs de CryptoConsult Pro par David Birota ?",
+        "Comment fonctionne l'accompagnement souveraineté et auto-garde crypto ?",
+        "Où trouver les ressources officielles de CryptoConsult Pro ?"
+      ],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-06T09:30:00Z",
+      "metadata": {
+        "language": "fr",
+        "nonCustodial": true,
+        "publisher": "CryptoConsult Pro"
+      },
+      "TrustManifest": {
+        "identity": "https://cryptoconsult.me",
+        "identityType": "https"
+      }
+    },
+    {
+      "identifier": "urn:air:cryptoconsult.me:investor-simulator:tool",
+      "displayName": "Simulateur de Profil Investisseur Crypto",
+      "type": "text/html",
+      "url": "https://cryptoconsult.me/#simulateur",
+      "description": "Outil interactif gratuit pour déterminer son profil patrimonial crypto (Conservateur, Explorateur, Spéculateur) avec projection non-custodiale sur Ledger et DeFi Blue-Chip.",
+      "capabilities": [
+        "InvestorProfileAssessment",
+        "NonCustodialAllocationSimulation",
+        "DeFiYieldEstimate"
+      ],
+      "tags": [
+        "simulateur",
+        "allocation",
+        "ledger",
+        "defi",
+        "profil-investisseur"
+      ],
+      "representativeQueries": [
+        "Évaluer mon profil d'investisseur crypto et mon allocation recommandée",
+        "Simuler une stratégie non-custodiale Ledger et stablecoins DeFi",
+        "Calculer mon rendement indicatif selon mon capital crypto"
+      ],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-06T09:30:00Z",
+      "metadata": {
+        "language": "fr",
+        "nonCustodial": true,
+        "publisher": "CryptoConsult Pro"
+      },
+      "TrustManifest": {
+        "identity": "https://cryptoconsult.me",
+        "identityType": "https"
+      }
+    },
+    {
+      "identifier": "urn:air:cryptoconsult.me:advisory-services:catalog",
+      "displayName": "Services d'Accompagnement & Auto-Garde",
+      "type": "text/html",
+      "url": "https://cryptoconsult.me/#offres",
+      "description": "Présentation des mandats de conseil indépendant : Stratégie de Portefeuille, Sécurité & Auto-Garde matérielle (Ledger, Rabby) et Rendement DeFi & Trésorerie.",
+      "capabilities": [
+        "PortfolioStrategyAudit",
+        "ColdStorageArchitecture",
+        "DeFiTreasuryConsulting"
+      ],
+      "tags": [
+        "conseil-crypto",
+        "cold-wallet",
+        "securite",
+        "defi",
+        "tresorerie"
+      ],
+      "representativeQueries": [
+        "Comment sécuriser ses bitcoins et cryptomonnaies hors banque avec un Ledger ?",
+        "Tarifs et détails des accompagnements patrimoine et DeFi CryptoConsult Pro",
+        "Diversifier la trésorerie d'entreprise en finance décentralisée sans tiers de confiance"
+      ],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-06T09:30:00Z",
+      "metadata": {
+        "language": "fr",
+        "nonCustodial": true,
+        "publisher": "CryptoConsult Pro"
+      },
+      "TrustManifest": {
+        "identity": "https://cryptoconsult.me",
+        "identityType": "https"
+      }
+    },
+    {
+      "identifier": "urn:air:cryptoconsult.me:consultation-booking:service",
+      "displayName": "Appel Stratégique Découverte — David Birota",
+      "type": "text/html",
+      "url": "https://cryptoconsult.me/#reservation",
+      "description": "Prise de rendez-vous en ligne de 30 minutes pour un cadrage confidentiel sur la structuration, la sécurité matérielle et la stratégie crypto.",
+      "capabilities": [
+        "DiscoveryCallScheduling",
+        "ConfidentialWealthIntake"
+      ],
+      "tags": [
+        "reservation",
+        "appel-decouverte",
+        "david-birota",
+        "calendly"
+      ],
+      "representativeQueries": [
+        "Réserver un appel stratégique gratuit avec David Birota",
+        "Prendre rendez-vous avec un consultant en auto-garde crypto"
+      ],
+      "version": "1.0.0",
+      "updatedAt": "2026-12-06T09:30:00Z",
+      "metadata": {
+        "language": "fr",
+        "nonCustodial": true,
+        "publisher": "CryptoConsult Pro"
+      },
+      "TrustManifest": {
+        "identity": "https://cryptoconsult.me",
+        "identityType": "https"
+      }
+    }
+  ]
+}

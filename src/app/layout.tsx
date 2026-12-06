@@ -52,6 +52,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fr" className="dark">
+      <head>
+        <link rel="ard" href="/.well-known/ard.json" type="application/json" />
+      </head>
       <body
         className={cn(
           'font-body antialiased',
