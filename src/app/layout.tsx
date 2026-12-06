@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import type { ReactNode } from 'react';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/landing/header';
+import GoogleAnalytics from '@/components/GoogleAnalytics';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://cryptoconsult.me'),
@@ -61,6 +62,7 @@ export default function RootLayout({
         <Toaster />
         <Header />
         {children}
+        <GoogleAnalytics />
       </body>
     </html>
   );

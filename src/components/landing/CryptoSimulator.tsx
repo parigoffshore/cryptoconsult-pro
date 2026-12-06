@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { trackEvent } from '@/lib/analytics';
 import {
   ArrowRight,
   Calendar,
@@ -111,6 +112,13 @@ export default function CryptoSimulator() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [submissionResult, setSubmissionResult] = useState<SimulatorLeadResponse | null>(null);
+  const hasTrackedStartRef = useRef(false);
+
+  const markSimulatorStart = (interaction: string) => {
+    if (hasTrackedStartRef.current) return;
+    hasTrackedStartRef.current = true;
+    trackEvent('simulator_start', { interaction });
+  };
 
   useEffect(() => {
     let active = true;
@@ -210,7 +218,16 @@ export default function CryptoSimulator() {
         website_hp: websiteHp,
         skipExecutiveWebhook: Boolean(apiResult),
       }),
-    }).catch(() => {});
+    })
+      .then((res) => {
+        if (res.ok) {
+          trackEvent('generate_lead', {
+            investor_profile: profileType,
+            method: 'simulator',
+          });
+        }
+      })
+      .catch(() => {});
 
     if (apiResult) {
       setSubmissionResult(apiResult);
@@ -389,7 +406,10 @@ export default function CryptoSimulator() {
             max={500_000}
             step={5_000}
             value={capitalEur}
-            onChange={(e) => setCapitalEur(Number(e.target.value))}
+            onChange={(e) => {
+              markSimulatorStart('capital_slider');
+              setCapitalEur(Number(e.target.value));
+            }}
             className="w-full accent-[#D4AF37] cursor-pointer"
           />
 
@@ -398,7 +418,10 @@ export default function CryptoSimulator() {
               <button
                 key={preset}
                 type="button"
-                onClick={() => setCapitalEur(preset)}
+                onClick={() => {
+                  markSimulatorStart('capital_preset');
+                  setCapitalEur(preset);
+                }}
                 className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                   capitalEur === preset
                     ? 'bg-[#D4AF37] text-[#0A0A0B]'
@@ -424,7 +447,10 @@ export default function CryptoSimulator() {
                 <button
                   key={key}
                   type="button"
-                  onClick={() => setProfileType(key)}
+                  onClick={() => {
+                    markSimulatorStart(`profile_${key}`);
+                    setProfileType(key);
+                  }}
                   className={`rounded-xl p-4 text-left transition border ${
                     selected
                       ? 'border-[#D4AF37] bg-[#14141C] shadow-[0_0_20px_rgba(212,175,55,0.18)]'
@@ -451,7 +477,10 @@ export default function CryptoSimulator() {
             <select
               id="sim-horizon"
               value={horizon}
-              onChange={(e) => setHorizon(e.target.value)}
+              onChange={(e) => {
+                markSimulatorStart('horizon');
+                setHorizon(e.target.value);
+              }}
               className="w-full rounded-xl border border-white/15 bg-[#0E0E12] px-3.5 py-2.5 text-xs text-white focus:border-[#D4AF37] focus:outline-none"
             >
               {HORIZON_OPTIONS.map((opt) => (
@@ -468,7 +497,10 @@ export default function CryptoSimulator() {
             <select
               id="sim-objective"
               value={objective}
-              onChange={(e) => setObjective(e.target.value)}
+              onChange={(e) => {
+                markSimulatorStart('objective');
+                setObjective(e.target.value);
+              }}
               className="w-full rounded-xl border border-white/15 bg-[#0E0E12] px-3.5 py-2.5 text-xs text-white focus:border-[#D4AF37] focus:outline-none"
             >
               {OBJECTIVE_OPTIONS.map((opt) => (
@@ -555,7 +587,10 @@ export default function CryptoSimulator() {
         {!showGate ? (
           <button
             type="button"
-            onClick={() => setShowGate(true)}
+            onClick={() => {
+              markSimulatorStart('unlock_gate');
+              setShowGate(true);
+            }}
             className="w-full rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C770] p-4 text-xs sm:text-sm font-black text-[#0A0A0B] uppercase tracking-wider shadow-xl transition hover:brightness-110 flex items-center justify-center gap-2"
           >
             <Sparkles className="h-4 w-4" aria-hidden="true" />

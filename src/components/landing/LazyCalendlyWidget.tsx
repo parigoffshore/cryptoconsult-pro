@@ -2,10 +2,13 @@
 
 import Script from 'next/script';
 import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from '@/lib/analytics';
 
 export default function LazyCalendlyWidget() {
   const [shouldLoad, setShouldLoad] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const openTrackedRef = useRef(false);
+  const scheduledTrackedRef = useRef(false);
 
   useEffect(() => {
     if (shouldLoad) return;
@@ -46,6 +49,31 @@ export default function LazyCalendlyWidget() {
       observer?.disconnect();
     };
   }, [shouldLoad]);
+
+  useEffect(() => {
+    if (shouldLoad && !openTrackedRef.current) {
+      openTrackedRef.current = true;
+      trackEvent('calendly_open');
+    }
+  }, [shouldLoad]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onMessage = (e: MessageEvent) => {
+      const payload = e.data;
+      if (
+        payload &&
+        typeof payload === 'object' &&
+        (payload as { event?: string }).event === 'calendly.event_scheduled' &&
+        !scheduledTrackedRef.current
+      ) {
+        scheduledTrackedRef.current = true;
+        trackEvent('calendly_scheduled');
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, []);
 
   return (
     <div ref={containerRef} className="onyx-card mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl p-4 sm:p-8 min-h-[700px]">

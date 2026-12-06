@@ -6,6 +6,7 @@ import SeoGeoFaqSection from '@/components/landing/SeoGeoFaqSection';
 import LeadForm from '@/components/landing/LeadForm';
 import LazyCryptoSimulator from '@/components/landing/LazyCryptoSimulator';
 import LazyCalendlyWidget from '@/components/landing/LazyCalendlyWidget';
+import OfferCtaLink from '@/components/landing/OfferCtaLink';
 import SovereignPulseBanner from '@/components/landing/SovereignPulseBanner';
 import { getBlogPosts } from '@/lib/blog';
 
@@ -199,7 +200,13 @@ export default async function HomePage() {
                   <span className="inline-block rounded bg-[#D4AF37]/20 border border-[#D4AF37]/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">
                     Allocation &amp; Cycles
                   </span>
-                  <a href="#reservation" className="text-xs font-bold text-white hover:text-[#D4AF37]">Réserver →</a>
+                  <OfferCtaLink
+                    href="#reservation"
+                    offerName="Stratégie de Portefeuille"
+                    className="text-xs font-bold text-white hover:text-[#D4AF37]"
+                  >
+                    Réserver →
+                  </OfferCtaLink>
                 </div>
               </article>
 
@@ -217,7 +224,13 @@ export default async function HomePage() {
                   <span className="inline-block rounded bg-[#D4AF37]/20 border border-[#D4AF37]/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">
                     Souveraineté &amp; Garde
                   </span>
-                  <a href="#reservation" className="text-xs font-bold text-white hover:text-[#D4AF37]">Réserver →</a>
+                  <OfferCtaLink
+                    href="#reservation"
+                    offerName="Sécurité & Auto-Garde"
+                    className="text-xs font-bold text-white hover:text-[#D4AF37]"
+                  >
+                    Réserver →
+                  </OfferCtaLink>
                 </div>
               </article>
 
@@ -235,7 +248,13 @@ export default async function HomePage() {
                   <span className="inline-block rounded bg-[#D4AF37]/20 border border-[#D4AF37]/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">
                     Yield · DeFi · Web3
                   </span>
-                  <a href="#reservation" className="text-xs font-bold text-white hover:text-[#D4AF37]">Réserver →</a>
+                  <OfferCtaLink
+                    href="#reservation"
+                    offerName="Rendement DeFi & Trésorerie"
+                    className="text-xs font-bold text-white hover:text-[#D4AF37]"
+                  >
+                    Réserver →
+                  </OfferCtaLink>
                 </div>
               </article>
             </div>

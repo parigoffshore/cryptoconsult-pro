@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Download } from 'lucide-react';
+import { trackEvent } from '@/lib/analytics';
 
 export default function LeadForm() {
   const [email, setEmail] = useState('');
@@ -39,6 +40,7 @@ export default function LeadForm() {
 
       const data = await response.json();
       if (response.ok) {
+        trackEvent('generate_lead', { method: 'lead_form' });
         setIsSuccess(true);
       } else {
         setError(data.error || "Une erreur est survenue");
