@@ -16,9 +16,33 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     return { title: 'Article Introuvable | CryptoConsult Pro' };
   }
 
+  const metaAny = post.metadata as any;
+  const canonicalUrl = `https://cryptoconsult.me/blog/${post.slug}`;
+  const coverImage = metaAny?.coverImage || metaAny?.image || '/Logo_CryptoConsult_V1.png';
+
   return {
     title: `${post.metadata.title} | CryptoConsult Pro`,
     description: post.metadata.summary,
+    alternates: {
+      canonical: `/blog/${post.slug}`,
+    },
+    openGraph: {
+      title: post.metadata.title,
+      description: post.metadata.summary,
+      url: canonicalUrl,
+      siteName: 'CryptoConsult Pro',
+      locale: 'fr_FR',
+      type: 'article',
+      publishedTime: post.metadata.date,
+      authors: [post.metadata.author || 'David Birota — CryptoConsult Pro'],
+      images: [{ url: coverImage }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.metadata.title,
+      description: post.metadata.summary,
+      images: [coverImage],
+    },
   };
 }
 
@@ -35,8 +59,31 @@ export default async function BlogPostPage({ params }: { params: Params }) {
     formattedDate = format(new Date(post.metadata.date), 'dd/MM/yyyy');
   } catch (e) {}
 
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.metadata.title,
+    description: post.metadata.summary,
+    datePublished: post.metadata.date,
+    dateModified: post.metadata.date,
+    author: {
+      '@type': 'Person',
+      name: 'David Birota',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'CryptoConsult Pro',
+      url: 'https://cryptoconsult.me',
+    },
+    mainEntityOfPage: `https://cryptoconsult.me/blog/${post.slug}`,
+  };
+
   return (
     <div className="min-h-screen bg-gold-ingot py-12 px-4 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <main className="mx-auto max-w-4xl">
         <div className="mb-8 flex items-center justify-between">
           <Link
@@ -97,14 +144,20 @@ export default async function BlogPostPage({ params }: { params: Params }) {
               </div>
               <div className="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
                 <Link
-                  href="/#simulateur"
+                  href="/#simulateur?utm_source=blog&utm_medium=all_stars&utm_campaign=weekly_top3"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-5 py-3 text-xs font-black uppercase tracking-wider text-[#0A0A0A] transition hover:brightness-110"
                 >
                   Tester mon Profil <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/#reservation"
+                  href="/etudes-de-cas#cockpit-demo"
                   className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/50 bg-[#0A0A0A] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#D4AF37] transition hover:bg-white/5"
+                >
+                  Tableau de Bord Patrimonial (Démo)
+                </Link>
+                <Link
+                  href="/#reservation"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#141418] px-5 py-2.5 text-[11px] font-bold uppercase tracking-wider text-gray-200 transition hover:border-[#D4AF37]/50"
                 >
                   Appel Stratégique
                 </Link>

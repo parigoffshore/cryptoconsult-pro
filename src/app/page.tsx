@@ -74,9 +74,16 @@ export default async function HomePage() {
                     <span>Tester mon Profil Investisseur</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
+                  <Link
+                    href="/etudes-de-cas#cockpit-demo"
+                    className="flex items-center justify-between rounded-lg border border-[#D4AF37]/50 bg-[#141414] px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-[#D4AF37] transition hover:bg-[#1f1f1f]"
+                  >
+                    <span>Explorer le Tableau de Bord Patrimonial</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
                   <a
                     href="#insights"
-                    className="flex items-center justify-between rounded-lg border border-[#D4AF37]/50 bg-[#141414] px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-[#D4AF37] transition hover:bg-[#1f1f1f]"
+                    className="flex items-center justify-between rounded-lg border border-white/15 bg-[#141414] px-5 py-3 text-xs font-bold uppercase tracking-wider text-gray-200 transition hover:border-[#D4AF37]/40 hover:text-[#D4AF37]"
                   >
                     <span>Nos Notes de Recherche</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -241,7 +248,7 @@ export default async function HomePage() {
                   </div>
                   <h3 className="mt-6 font-headline text-2xl text-white">Rendement DeFi &amp; Trésorerie</h3>
                   <p className="mt-3 text-sm leading-relaxed text-gray-300">
-                    Déploiement sécurisé en finance décentralisée pour générer des revenus passifs sur vos Stablecoins et actifs majeurs sans intermédiaire.
+                    Déploiement sécurisé en finance décentralisée pour générer des revenus passifs sur vos Dollars numériques (Stablecoins) et actifs majeurs sans intermédiaire.
                   </p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
@@ -257,6 +264,73 @@ export default async function HomePage() {
                   </OfferCtaLink>
                 </div>
               </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="preuve" className="cv-section bg-gold-ingot px-4 sm:px-6 py-20 md:py-24 border-t border-[#0A0A0A]/15">
+          <div className="mx-auto max-w-6xl">
+            <div className="text-center mb-12">
+              <span className="inline-block rounded-full bg-[#0A0A0A] px-4 py-1 text-[10px] font-black uppercase tracking-[0.22em] text-[#D4AF37]">
+                Preuve Produit &amp; Démonstration Vidéo
+              </span>
+              <h2 className="mt-3 font-headline text-3xl sm:text-5xl font-bold text-[#0A0A0A]">
+                Tableau de Bord Patrimonial &amp; Études de Cas Anonymisées
+              </h2>
+              <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base font-medium text-[#2A2005]">
+                Visualisez en direct comment nos clients dirigeants et investisseurs privés sécurisent leur auto-garde hors exchanges et suivent leurs rendements DeFi en lecture seule.
+              </p>
+            </div>
+
+            <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] items-stretch">
+              <div className="onyx-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+                <div>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#D4AF37] mb-2">
+                    Démo Vidéo · Tableau de Bord Patrimonial
+                  </p>
+                  <div className="overflow-hidden rounded-xl border border-[#D4AF37]/40 bg-black aspect-video">
+                    <video
+                      controls
+                      playsInline
+                      preload="metadata"
+                      className="h-full w-full object-cover"
+                      src="/demos/cockpit_demo_2min.mp4"
+                    />
+                  </div>
+                </div>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-xs text-gray-300">Lecture seule · Score Souveraineté 92/100</span>
+                  <Link
+                    href="/etudes-de-cas#cockpit-demo"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#D4AF37] px-4 py-2.5 text-xs font-black uppercase tracking-wider text-[#0A0A0A] transition hover:brightness-110"
+                  >
+                    Explorer le Tableau de Bord Patrimonial en démo libre <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-5 justify-between">
+                <article className="onyx-card rounded-xl p-6">
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#D4AF37]">Cas #1 · Dirigeant PME / Holding (48 ans)</p>
+                  <h3 className="mt-2 font-headline text-xl text-white">260 k€ trésorerie + 45 k€ rapatriés hors exchanges</h3>
+                  <p className="mt-2 text-xs text-gray-300 leading-relaxed">
+                    Architecture Ledger + passphrase, poche de dollars numériques (stablecoins) à ~7,8 % APR observé, lettre notariale. <strong className="text-emerald-400">0 € exposé CEX</strong> et <strong className="text-[#D4AF37]">4h/semaine gagnées</strong>.
+                  </p>
+                </article>
+                <article className="onyx-card rounded-xl p-6">
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#D4AF37]">Cas #2 · Cadre expatrié (52 ans)</p>
+                  <h3 className="mt-2 font-headline text-xl text-white">140 k€ arbitrés vers Bitcoin + dollars numériques (stablecoins) + DCA calme</h3>
+                  <p className="mt-2 text-xs text-gray-300 leading-relaxed">
+                    Fin des frais cachés de gestion déléguée à 2,5 %/an : <strong className="text-emerald-400">3 500 €/an économisés</strong> et autonomie sur hardware wallet en 3 sessions.
+                  </p>
+                </article>
+                <Link
+                  href="/etudes-de-cas"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0A0A0A] border border-[#D4AF37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-[#D4AF37] shadow-xl transition hover:bg-[#141414]"
+                >
+                  Voir les Études de Cas &amp; la Démo Complète <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         </section>
@@ -389,6 +463,7 @@ export default async function HomePage() {
             <p className="text-[11px] text-gray-400 mt-1">© 2026 CryptoConsult Pro · Cabinet de Conseil en Stratégie Crypto &amp; Souveraineté Financière</p>
           </div>
           <nav aria-label="Navigation pied de page" className="flex flex-wrap items-center gap-6">
+            <Link href="/etudes-de-cas" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">Études de Cas &amp; Démo</Link>
             <Link href="/services/securite-ledger-auto-garde" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">Sécurité Ledger</Link>
             <Link href="/services/consultant-defi-rendement" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">Consultant DeFi</Link>
             <Link href="/services/conseil-crypto-ile-maurice" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">Île Maurice (17 000 Rs)</Link>

@@ -31,10 +31,10 @@ export default function Header() {
   }, [isMobileMenuOpen]);
 
   const navLinks = [
+    { href: '/etudes-de-cas', label: 'Études de Cas' },
     { href: '/#simulateur', label: 'Simulateur' },
     { href: '/#services', label: 'Services' },
     { href: '/#team', label: 'À Propos' },
-    { href: '/#testimonials', label: 'Témoignages' },
     { href: '/blog', label: 'Blog' },
     { href: 'https://instagram.com/coinaisseur', label: 'Instagram', external: true },
   ];
