@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <radialGradient id="onyxBg" cx="34%" cy="28%" r="76%">
+      <stop offset="0%" stop-color="#1E180B"/>
+      <stop offset="55%" stop-color="#0B0B0D"/>
+      <stop offset="100%" stop-color="#060608"/>
+    </radialGradient>
+    <radialGradient id="innerHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="72%" stop-color="#D4AF37" stop-opacity="0"/>
+      <stop offset="94%" stop-color="#D4AF37" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.28"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="12%" y1="12%" x2="88%" y2="88%">
+      <stop offset="0%" stop-color="#F6E6B4"/>
+      <stop offset="48%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#AA821C"/>
+    </linearGradient>
+    <clipPath id="circleClip">
+      <circle cx="32" cy="32" r="30.25"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#circleClip)">
+    <circle cx="32" cy="32" r="30.25" fill="url(#onyxBg)"/>
+    <circle cx="32" cy="32" r="29.2" fill="url(#innerHalo)"/>
+    <path d="M 30.55 25.42 A 10.20 11.20 0 1 0 30.55 38.58 L 26.26 35.47 A 4.90 5.90 0 1 1 26.26 28.53 Z" fill="url(#goldGrad)"/>
+    <path d="M 51.75 25.42 A 10.20 11.20 0 1 0 51.75 38.58 L 47.46 35.47 A 4.90 5.90 0 1 1 47.46 28.53 Z" fill="url(#goldGrad)"/>
+  </g>
+  <circle cx="32" cy="32" r="30.25" stroke="url(#goldGrad)" stroke-width="2.1"/>
+</svg>
