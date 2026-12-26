@@ -126,38 +126,45 @@ export default function Testimonials() {
             ))}
           </div>
 
-          <div className="mt-8 flex items-center justify-center gap-4">
+          <div className="mt-8 flex items-center justify-center gap-2">
             <button
               type="button"
               aria-label="Témoignages précédents"
               onClick={goPrev}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0A0A0A] text-[#D4AF37] shadow-md transition hover:scale-105"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0A0A0A] text-[#D4AF37] shadow-md transition-transform duration-150 ease-emil-out hover:scale-105 active:scale-[0.97]"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
 
-            <div className="flex items-center gap-2">
-              {[0, 1].map((dot) => (
-                <button
-                  key={dot}
-                  type="button"
-                  aria-label={`Aller au slide ${dot + 1}`}
-                  aria-current={dot === currentIndex ? 'true' : undefined}
-                  onClick={() => setCurrentIndex(dot)}
-                  className={
-                    dot === currentIndex
-                      ? "h-2.5 w-8 rounded-full bg-[#0A0A0A]"
-                      : "h-2.5 w-2.5 rounded-full bg-[#0A0A0A]/40"
-                  }
-                />
-              ))}
+            <div className="flex items-center">
+              {[0, 1].map((dot) => {
+                const isActive = dot === currentIndex;
+                return (
+                  <button
+                    key={dot}
+                    type="button"
+                    aria-label={`Aller au slide ${dot + 1}`}
+                    aria-current={isActive ? 'true' : undefined}
+                    onClick={() => setCurrentIndex(dot)}
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md transition-transform duration-150 ease-emil-out active:scale-[0.97]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{ transform: isActive ? 'scaleX(1)' : 'scaleX(0.35)' }}
+                      className={`block h-2.5 w-7 origin-center rounded-full transition-[transform,background-color] duration-200 ease-emil-out ${
+                        isActive ? "bg-[#0A0A0A]" : "bg-[#0A0A0A]/40"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
             </div>
 
             <button
               type="button"
               aria-label="Témoignages suivants"
               onClick={goNext}
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0A0A0A] text-[#D4AF37] shadow-md transition hover:scale-105"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0A0A0A] text-[#D4AF37] shadow-md transition-transform duration-150 ease-emil-out hover:scale-105 active:scale-[0.97]"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>

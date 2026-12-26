@@ -39,7 +39,7 @@ export default function ConsultantDefiPage() {
           <h1 className="font-headline text-3xl sm:text-5xl font-bold text-white leading-tight">
             Consultant DeFi : Générer du Rendement sur vos Stablecoins sans Intermédiaire Bancaire
           </h1>
-          <div className="p-5 rounded-xl bg-[#141414] border-l-4 border-[#D4AF37] text-sm text-gray-200 leading-relaxed">
+          <div className="p-5 rounded-xl bg-[#141418] border-l-4 border-[#D4AF37] text-sm text-gray-200 leading-relaxed">
             <strong className="text-[#D4AF37] block uppercase text-xs tracking-wider mb-1">En bref (Synthèse Stratégique) :</strong>
             La Finance Décentralisée (DeFi) permet aux investisseurs particuliers et aux dirigeants de sociétés de rémunérer leur réserve de liquidités (Stablecoins USDC, USDT, EURC) entre 6 % et 9 % par an (APY) sur des marchés monétaires algorithmiques audités comme Aave. Contrairement à un placement bancaire bloqué, vos fonds restent 100 % liquides, sur votre propre clé matérielle (Ledger), et les prêts sous-jacents sont sur-collatéralisés.
           </div>
@@ -105,7 +105,7 @@ export default function ConsultantDefiPage() {
             </div>
             <a
               href="/#reservation"
-              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C770] text-[#0A0A0A] font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg"
+              className="btn-gold-primary px-6 py-3.5 rounded-xl font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg"
             >
               Simuler mon rendement en appel <ArrowRight className="h-4 w-4" />
             </a>

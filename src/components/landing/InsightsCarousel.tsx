@@ -142,7 +142,7 @@ export default function InsightsCarousel({ posts }: { posts: CarouselPost[] }) {
           {/* VISUEL D'ILLUSTRATION 16:9 */}
           <Link
             href={`/blog/${currentPost.slug}`}
-            className="relative block min-h-[260px] sm:min-h-[340px] overflow-hidden bg-[#050505] group border-b lg:border-b-0 lg:border-r border-[#D4AF37]/30"
+            className="relative block min-h-[260px] sm:min-h-[340px] overflow-hidden bg-[#0A0A0A] group border-b lg:border-b-0 lg:border-r border-[#D4AF37]/30"
           >
             <img
               src={coverSrc}
@@ -151,7 +151,7 @@ export default function InsightsCarousel({ posts }: { posts: CarouselPost[] }) {
               height={450}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className="h-full w-full object-cover transition-transform duration-300 ease-emil-out group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent opacity-70" />
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
@@ -189,45 +189,52 @@ export default function InsightsCarousel({ posts }: { posts: CarouselPost[] }) {
               </p>
             </div>
 
-            <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <div className="pt-5 border-t border-[#1D1D24] flex flex-wrap items-center justify-between gap-4">
               <Link
                 href={`/blog/${currentPost.slug}`}
-                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#E6C770] px-5 py-3 text-xs font-black uppercase tracking-wider text-[#0A0A0A] shadow-md transition hover:brightness-110"
+                className="btn-gold-primary inline-flex items-center gap-2 rounded-lg px-5 py-3 text-xs font-black uppercase tracking-wider shadow-md"
               >
                 Consulter la Note Complète <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
-              {/* CONTRÔLES DU CARROUSEL */}
-              <div className="flex items-center gap-2">
+              {/* CONTRÔLES DU CARROUSEL — cibles tactiles >= 44×44px, indicateurs animés via scaleX() */}
+              <div className="flex flex-wrap items-center justify-center gap-1">
                 <button
                   type="button"
                   onClick={goPrev}
                   aria-label="Note précédente"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#D4AF37]/40 bg-[#141414] text-[#D4AF37] transition hover:bg-[#D4AF37] hover:text-[#0A0A0A]"
+                  className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#D4AF37]/40 bg-[#141418] text-[#D4AF37] transition-[transform,background-color,color] duration-150 ease-emil-out hover:bg-[#D4AF37] hover:text-[#0A0A0A] active:scale-[0.97]"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
-                <div className="flex items-center gap-1.5 px-2">
-                  {items.map((_, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => setActiveIndex(idx)}
-                      aria-label={`Aller à la note ${idx + 1}`}
-                      aria-current={idx === activeIndex ? 'true' : undefined}
-                      className={
-                        idx === activeIndex
-                          ? "h-2 w-6 rounded-full bg-[#D4AF37] transition-all"
-                          : "h-2 w-2 rounded-full bg-white/25 hover:bg-white/50 transition-all"
-                      }
-                    />
-                  ))}
+                <div className="flex items-center">
+                  {items.map((_, idx) => {
+                    const isActive = idx === activeIndex;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setActiveIndex(idx)}
+                        aria-label={`Aller à la note ${idx + 1}`}
+                        aria-current={isActive ? 'true' : undefined}
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md transition-transform duration-150 ease-emil-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          style={{ transform: isActive ? 'scaleX(1)' : 'scaleX(0.35)' }}
+                          className={`block h-2 w-6 origin-center rounded-full transition-[transform,background-color] duration-200 ease-emil-out ${
+                            isActive ? 'bg-[#D4AF37]' : 'bg-white/25 hover:bg-white/50'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
                 </div>
                 <button
                   type="button"
                   onClick={goNext}
                   aria-label="Note suivante"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#D4AF37]/40 bg-[#141414] text-[#D4AF37] transition hover:bg-[#D4AF37] hover:text-[#0A0A0A]"
+                  className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#D4AF37]/40 bg-[#141418] text-[#D4AF37] transition-[transform,background-color,color] duration-150 ease-emil-out hover:bg-[#D4AF37] hover:text-[#0A0A0A] active:scale-[0.97]"
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -252,7 +259,7 @@ export default function InsightsCarousel({ posts }: { posts: CarouselPost[] }) {
                 key={post.slug || i}
                 className="onyx-card onyx-card-hover group flex items-center gap-4 rounded-xl p-4"
               >
-                <div className="h-20 w-28 shrink-0 overflow-hidden rounded-lg border border-[#D4AF37]/30 bg-[#050505]">
+                <div className="h-20 w-28 shrink-0 overflow-hidden rounded-lg border border-[#D4AF37]/30 bg-[#0A0A0A]">
                   <img
                     src={thumbSrc}
                     alt={post.metadata?.title || 'Publication'}
@@ -260,7 +267,7 @@ export default function InsightsCarousel({ posts }: { posts: CarouselPost[] }) {
                     height={80}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="h-full w-full object-cover transition-transform duration-300 ease-emil-out group-hover:scale-105"
                   />
                 </div>
                 <div className="min-w-0 flex-1">

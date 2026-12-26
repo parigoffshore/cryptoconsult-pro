@@ -52,7 +52,7 @@ export default async function HomePage() {
             <div className="mt-4 flex flex-col gap-2 sm:hidden">
               <a
                 href="#simulateur"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0A0A0A] border border-[#D4AF37] px-5 py-3.5 text-xs font-black uppercase tracking-wider text-[#D4AF37] shadow-lg"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0A0A0A] border border-[#D4AF37] px-5 py-3.5 text-xs font-black uppercase tracking-wider text-[#D4AF37] shadow-lg transition-[transform,background-color] duration-150 ease-emil-out active:scale-[0.97]"
               >
                 <span>Tester mon Profil Investisseur</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -74,27 +74,27 @@ export default async function HomePage() {
                   <LeadForm />
                 </div>
 
-                <div className="flex flex-col gap-2.5 border-t md:border-t-0 md:border-l border-white/10 pt-4 md:pt-0 md:pl-6">
+                <div className="flex flex-col gap-2.5 border-t md:border-t-0 md:border-l border-[#1D1D24] pt-4 md:pt-0 md:pl-6">
                   <p className="text-[11px] font-bold uppercase tracking-widest text-gray-400">
                     Outil de Diagnostic Gratuit
                   </p>
                   <a
                     href="#simulateur"
-                    className="flex items-center justify-between rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#E6C770] px-4 py-3 text-xs font-black uppercase tracking-wider text-[#0A0A0A] shadow-md transition hover:brightness-110"
+                    className="btn-gold-primary flex items-center justify-between rounded-lg px-4 py-3 text-xs font-black uppercase tracking-wider shadow-md"
                   >
                     <span>Tester mon Profil Investisseur</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                   <Link
                     href="/etudes-de-cas#cockpit-demo"
-                    className="flex items-center justify-between rounded-lg border border-[#D4AF37]/50 bg-[#141414] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#D4AF37] transition hover:bg-[#1f1f1f]"
+                    className="flex items-center justify-between rounded-lg border border-[#D4AF37]/50 bg-[#141418] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#D4AF37] transition-[transform,background-color,border-color] duration-150 ease-emil-out hover:bg-[#1D1D24] hover:border-[#D4AF37] active:scale-[0.97]"
                   >
                     <span>Explorer le Tableau de Bord Patrimonial</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <a
                     href="#insights"
-                    className="flex items-center justify-between rounded-lg border border-white/15 bg-[#141414] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-gray-200 transition hover:border-[#D4AF37]/40 hover:text-[#D4AF37]"
+                    className="flex items-center justify-between rounded-lg border border-[#1D1D24] bg-[#141418] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-gray-200 transition-[transform,border-color,color] duration-150 ease-emil-out hover:border-[#D4AF37]/50 hover:text-[#D4AF37] active:scale-[0.97]"
                   >
                     <span>Nos Notes de Recherche</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -180,7 +180,7 @@ export default async function HomePage() {
             <div className="mt-10 text-center">
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#0A0A0A] border border-[#D4AF37] px-8 py-4 text-xs font-black uppercase tracking-widest text-[#D4AF37] shadow-xl transition hover:bg-[#141414]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#0A0A0A] border border-[#D4AF37] px-8 py-4 text-xs font-black uppercase tracking-widest text-[#D4AF37] shadow-xl transition-[transform,background-color] duration-150 ease-emil-out hover:bg-[#141418] active:scale-[0.97]"
               >
                 Accéder à l&apos;Intégralité des Notes du Cabinet <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -314,7 +314,7 @@ export default async function HomePage() {
                   <span className="text-xs text-gray-300">Lecture seule · Score Souveraineté 92/100</span>
                   <Link
                     href="/etudes-de-cas#cockpit-demo"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#D4AF37] px-4 py-2.5 text-xs font-black uppercase tracking-wider text-[#0A0A0A] transition hover:brightness-110"
+                    className="btn-gold-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-black uppercase tracking-wider shadow-md"
                   >
                     Explorer le Tableau de Bord Patrimonial en démo libre <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
@@ -338,7 +338,7 @@ export default async function HomePage() {
                 </article>
                 <Link
                   href="/etudes-de-cas"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0A0A0A] border border-[#D4AF37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-[#D4AF37] shadow-xl transition hover:bg-[#141414]"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0A0A0A] border border-[#D4AF37] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-[#D4AF37] shadow-xl transition-[transform,background-color] duration-150 ease-emil-out hover:bg-[#141418] active:scale-[0.97]"
                 >
                   Voir les Études de Cas &amp; la Démo Complète <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -391,7 +391,7 @@ export default async function HomePage() {
                     href="https://www.linkedin.com/in/david-birota-cryptoconsultme/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/30 bg-[#141414] px-3 py-2 text-xs font-bold text-gray-200 transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"
+                    className="flex items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/30 bg-[#141418] px-3 py-2 text-xs font-bold text-gray-200 transition-[transform,border-color,color] duration-150 ease-emil-out hover:border-[#D4AF37] hover:text-[#D4AF37] active:scale-[0.97]"
                   >
                     <Linkedin className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
                     LinkedIn
@@ -400,7 +400,7 @@ export default async function HomePage() {
                     href="https://x.com/ParigOffshore"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/30 bg-[#141414] px-3 py-2 text-xs font-bold text-gray-200 transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"
+                    className="flex items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/30 bg-[#141418] px-3 py-2 text-xs font-bold text-gray-200 transition-[transform,border-color,color] duration-150 ease-emil-out hover:border-[#D4AF37] hover:text-[#D4AF37] active:scale-[0.97]"
                   >
                     <Twitter className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
                     X (@ParigOffshore)
@@ -409,7 +409,7 @@ export default async function HomePage() {
                     href="https://instagram.com/coinaisseur"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/30 bg-[#141414] px-3 py-2 text-xs font-bold text-gray-200 transition-colors hover:border-[#D4AF37] hover:text-[#D4AF37]"
+                    className="flex items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/30 bg-[#141418] px-3 py-2 text-xs font-bold text-gray-200 transition-[transform,border-color,color] duration-150 ease-emil-out hover:border-[#D4AF37] hover:text-[#D4AF37] active:scale-[0.97]"
                   >
                     <Instagram className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
                     Instagram (@Coinaisseur)
@@ -433,7 +433,7 @@ export default async function HomePage() {
                 <div className="mt-8 flex flex-wrap gap-4">
                   <a
                     href="#reservation"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#D4AF37] px-6 py-3.5 text-xs font-black uppercase tracking-wider text-[#0A0A0A] shadow-lg transition hover:brightness-110"
+                    className="btn-gold-primary inline-flex items-center gap-2 rounded-lg px-6 py-3.5 text-xs font-black uppercase tracking-wider shadow-lg"
                   >
                     Réserver ma consultation gratuite <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>

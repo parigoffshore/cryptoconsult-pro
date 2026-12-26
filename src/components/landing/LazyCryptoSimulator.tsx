@@ -23,13 +23,13 @@ function SimulatorSkeleton() {
       </div>
 
       <div className="space-y-5 flex-1">
-        <div className="h-32 rounded-xl border border-white/10 bg-[#0E0E12] animate-pulse" />
+        <div className="h-32 rounded-xl border border-white/10 bg-[#141418] animate-pulse" />
         <div className="grid gap-3 md:grid-cols-3">
-          <div className="h-20 rounded-xl border border-white/10 bg-[#0E0E12] animate-pulse" />
-          <div className="h-20 rounded-xl border border-white/10 bg-[#0E0E12] animate-pulse" />
-          <div className="h-20 rounded-xl border border-white/10 bg-[#0E0E12] animate-pulse" />
+          <div className="h-20 rounded-xl border border-white/10 bg-[#141418] animate-pulse" />
+          <div className="h-20 rounded-xl border border-white/10 bg-[#141418] animate-pulse" />
+          <div className="h-20 rounded-xl border border-white/10 bg-[#141418] animate-pulse" />
         </div>
-        <div className="h-44 rounded-xl border border-[#D4AF37]/30 bg-[#0E0E12] animate-pulse" />
+        <div className="h-44 rounded-xl border border-[#D4AF37]/30 bg-[#141418] animate-pulse" />
       </div>
 
       <div className="mt-6 h-14 rounded-xl bg-gradient-to-r from-[#D4AF37]/40 to-[#E6C770]/40 animate-pulse" />

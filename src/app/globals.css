@@ -2,24 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-obsidian: #0A0A0A;
+  --surface-onyx: #141418;
+  --surface-elevated: #1D1D24;
+  --gold-primary: #D4AF37;
+  --gold-light: #E6C770;
+  --gold-deep: #B89124;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
 html {
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  background-color: var(--bg-obsidian);
 }
 
 body {
   font-family: var(--font-pt-sans), system-ui, -apple-system, sans-serif;
   font-size-adjust: from-font;
-  background-color: #D4AF37;
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(255, 248, 220, 0.55) 0%, transparent 65%),
-    linear-gradient(135deg, #DEC06B 0%, #D4AF37 28%, #F4E3AC 50%, #C59B27 78%, #A37C1A 100%);
-  color: #0A0A0A;
+  background-color: var(--bg-obsidian);
+  color: var(--bg-obsidian);
 }
 
-@media (min-width: 1024px) {
-  body {
-    background-attachment: fixed;
-  }
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
 }
 
 /* Defer rendering workload for strictly below-the-fold sections */
@@ -38,16 +48,16 @@ body {
     --popover-foreground: 210 40% 98%;
     --primary: 43 74% 52%;
     --primary-foreground: 0 0% 4%;
-    --secondary: 0 0% 8%;
+    --secondary: 240 9% 9%;
     --secondary-foreground: 43 74% 66%;
-    --muted: 0 0% 12%;
+    --muted: 240 11% 13%;
     --muted-foreground: 215 16% 75%;
     --accent: 43 74% 52%;
     --accent-foreground: 0 0% 4%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 43 55% 42%;
-    --input: 0 0% 15%;
+    --input: 240 11% 13%;
     --ring: 43 74% 52%;
     --radius: 0.75rem;
   }
@@ -60,51 +70,105 @@ body {
     --popover-foreground: 210 40% 98%;
     --primary: 43 74% 52%;
     --primary-foreground: 0 0% 4%;
-    --secondary: 0 0% 8%;
+    --secondary: 240 9% 9%;
     --secondary-foreground: 43 74% 66%;
-    --muted: 0 0% 12%;
+    --muted: 240 11% 13%;
     --muted-foreground: 215 16% 75%;
     --accent: 43 74% 52%;
     --accent-foreground: 0 0% 4%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     --border: 43 55% 42%;
-    --input: 0 0% 15%;
+    --input: 240 11% 13%;
     --ring: 43 74% 52%;
   }
 }
 
-/* Surfaces Lingot d'Or Satiné & Champagne */
+/* Surfaces Lingot d'Or Satiné & Champagne (consolidées autour de la palette officielle) */
 .bg-gold-ingot {
+  background-color: var(--gold-primary);
   background-image:
-    radial-gradient(ellipse at top, rgba(255, 250, 230, 0.45), transparent 70%),
-    linear-gradient(135deg, #E2C472 0%, #D4AF37 32%, #F3E0A2 52%, #C29725 82%, #9E7718 100%);
+    radial-gradient(ellipse at top, rgba(230, 199, 112, 0.55), transparent 70%),
+    linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 42%, var(--gold-light) 58%, var(--gold-deep) 100%);
 }
 
 .bg-gold-champagne {
+  background-color: var(--gold-light);
   background-image:
-    radial-gradient(ellipse at center, rgba(255, 252, 240, 0.6), transparent 75%),
-    linear-gradient(135deg, #EFE0B0 0%, #E2C675 45%, #F7E9BE 70%, #CFA83B 100%);
+    radial-gradient(ellipse at center, rgba(255, 250, 232, 0.55), transparent 75%),
+    linear-gradient(135deg, #EFE0B0 0%, var(--gold-light) 48%, var(--gold-primary) 100%);
 }
 
 .bg-gold-bronze {
+  background-color: var(--gold-deep);
   background-image:
-    linear-gradient(135deg, #CDA434 0%, #B88E22 45%, #DFBF68 75%, #9B7415 100%);
+    linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-deep) 55%, var(--gold-light) 80%, #9E7918 100%);
 }
 
-/* Cartes Monolithes Onyx Noir */
+/* Cartes Monolithes Obsidian / Onyx */
 .onyx-card {
-  background-color: #0A0A0A;
-  color: #F8FAFC;
+  background-color: var(--bg-obsidian);
+  color: #F5F5F7;
   border: 1px solid rgba(212, 175, 55, 0.45);
-  box-shadow: 0 24px 48px -12px rgba(10, 8, 2, 0.65), 0 0 0 1px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 24px 48px -12px rgba(10, 10, 10, 0.65), 0 0 0 1px rgba(212, 175, 55, 0.14);
 }
 
 .onyx-card-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 200ms var(--ease-out), border-color 200ms ease, box-shadow 200ms ease;
 }
-.onyx-card-hover:hover {
-  transform: translateY(-4px);
-  border-color: rgba(212, 175, 55, 0.9);
-  box-shadow: 0 30px 60px -12px rgba(10, 8, 2, 0.8), 0 0 25px rgba(212, 175, 55, 0.25);
+
+@media (hover: hover) and (pointer: fine) {
+  .onyx-card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.9);
+    box-shadow: 0 30px 60px -12px rgba(10, 10, 10, 0.8), 0 0 24px rgba(212, 175, 55, 0.24);
+  }
+}
+
+/* Traitement unifié des boutons primaires Noir et Or */
+.btn-gold-primary {
+  background-image: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 52%, var(--gold-deep) 100%);
+  color: var(--bg-obsidian);
+  transition: transform 150ms var(--ease-out), filter 200ms ease, box-shadow 200ms ease;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-gold-primary:hover {
+    filter: brightness(1.07);
+    box-shadow: 0 10px 24px -6px rgba(212, 175, 55, 0.4);
+  }
+}
+
+.btn-gold-primary:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .onyx-card-hover,
+  .btn-gold-primary {
+    transition-property: opacity, color, background-color, border-color, box-shadow, filter;
+    transition-duration: 150ms;
+  }
+
+  .onyx-card-hover:hover,
+  .btn-gold-primary:active {
+    transform: none;
+  }
+
+  [data-motion-drawer="panel"] {
+    transform: none !important;
+    transition-property: opacity;
+    transition-duration: 180ms;
+  }
+
+  .animate-pulse {
+    animation: none;
+  }
 }

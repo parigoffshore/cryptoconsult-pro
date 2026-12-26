@@ -1,5 +1,5 @@
 import './globals.css';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Playfair_Display, PT_Sans } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import type { ReactNode } from 'react';
@@ -7,6 +7,13 @@ import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/landing/header';
 import Footer from '@/components/landing/footer';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#0A0A0A',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://cryptoconsult.me'),

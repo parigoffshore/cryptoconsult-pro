@@ -40,7 +40,7 @@ export default function SecuriteLedgerPage() {
           <h1 className="font-headline text-3xl sm:text-5xl font-bold text-white leading-tight">
             Configurer un Wallet Hardware (Ledger) &amp; Sécuriser ses Cryptomonnaies en Auto-Garde
           </h1>
-          <div className="p-5 rounded-xl bg-[#141414] border-l-4 border-[#D4AF37] text-sm text-gray-200 leading-relaxed">
+          <div className="p-5 rounded-xl bg-[#141418] border-l-4 border-[#D4AF37] text-sm text-gray-200 leading-relaxed">
             <strong className="text-[#D4AF37] block uppercase text-xs tracking-wider mb-1">En bref (Synthèse Stratégique) :</strong>
             Configurer un portefeuille matériel (Hardware Wallet de type Ledger) consiste à extraire vos clés privées des plateformes d&apos;échange centralisées (Binance, Kraken, SwissBorg) pour les stocker hors ligne. Notre accompagnement individuel met en place une architecture à deux étages — une Chambre Forte froide (Ledger) isolée pour 80 % de votre patrimoine et un sas Web3 (Rabby Wallet) pour vos opérations — afin d&apos;éliminer tout risque de piratage, de blocage de compte ou d&apos;erreur de réseau.
           </div>
@@ -94,28 +94,28 @@ export default function SecuriteLedgerPage() {
             Notre protocole d&apos;installation assistée en 4 étapes
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="p-5 rounded-xl bg-[#141414] border border-white/10">
+            <div className="p-5 rounded-xl bg-[#141418] border border-white/10">
               <div className="text-xs font-black uppercase text-[#D4AF37] mb-1">Étape 01</div>
               <h3 className="text-base font-bold text-white mb-2">Initialisation &amp; Phrase Secrète (Seed Phrase)</h3>
               <p className="text-xs text-gray-300 leading-relaxed">
                 Vérification d&apos;authenticité de votre appareil Ledger, génération hors ligne de vos 24 mots et protocole de sauvegarde physique anti-sinistre.
               </p>
             </div>
-            <div className="p-5 rounded-xl bg-[#141414] border border-white/10">
+            <div className="p-5 rounded-xl bg-[#141418] border border-white/10">
               <div className="text-xs font-black uppercase text-[#D4AF37] mb-1">Étape 02</div>
               <h3 className="text-base font-bold text-white mb-2">Cloisonnement Chambre Forte / Sas Web3</h3>
               <p className="text-xs text-gray-300 leading-relaxed">
                 Séparation stricte entre vos comptes de stockage froid (Bitcoin, Ethereum, réserve longue) et votre portefeuille d&apos;interaction Rabby Wallet.
               </p>
             </div>
-            <div className="p-5 rounded-xl bg-[#141414] border border-white/10">
+            <div className="p-5 rounded-xl bg-[#141418] border border-white/10">
               <div className="text-xs font-black uppercase text-[#D4AF37] mb-1">Étape 03</div>
               <h3 className="text-base font-bold text-white mb-2">Transferts Tests &amp; Hygiène des Réseaux</h3>
               <p className="text-xs text-gray-300 leading-relaxed">
                 Exécution en direct de vos premiers retraits par micro-montants pour éliminer toute erreur de blockchain (ERC-20, Arbitrum, Solana, Bitcoin).
               </p>
             </div>
-            <div className="p-5 rounded-xl bg-[#141414] border border-white/10">
+            <div className="p-5 rounded-xl bg-[#141418] border border-white/10">
               <div className="text-xs font-black uppercase text-[#D4AF37] mb-1">Étape 04</div>
               <h3 className="text-base font-bold text-white mb-2">Couloir Bancaire (Off-Ramp) Conforme</h3>
               <p className="text-xs text-gray-300 leading-relaxed">
@@ -131,7 +131,7 @@ export default function SecuriteLedgerPage() {
             </div>
             <a
               href="/#reservation"
-              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C770] text-[#0A0A0A] font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg"
+              className="btn-gold-primary px-6 py-3.5 rounded-xl font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg"
             >
               Réserver ma session de cadrage gratuite <ArrowRight className="h-4 w-4" />
             </a>

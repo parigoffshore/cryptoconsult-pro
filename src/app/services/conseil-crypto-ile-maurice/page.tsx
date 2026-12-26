@@ -47,7 +47,7 @@ export default function ConseilCryptoMauricePage() {
           <h1 className="font-headline text-3xl sm:text-5xl font-bold text-white leading-tight">
             Investir dans le Bitcoin et les Cryptomonnaies à l&apos;Île Maurice en toute Sécurité
           </h1>
-          <div className="p-5 rounded-xl bg-[#141414] border-l-4 border-[#D4AF37] text-sm text-gray-200 leading-relaxed space-y-2">
+          <div className="p-5 rounded-xl bg-[#141418] border-l-4 border-[#D4AF37] text-sm text-gray-200 leading-relaxed space-y-2">
             <p>
               <strong className="text-[#D4AF37] uppercase text-xs tracking-wider">En bref (FR) :</strong> Basé à l&apos;Île Maurice, <strong>CryptoConsult Pro</strong> (fondé par David Birota) accompagne les résidents mauriciens, les expatriés et les dirigeants d&apos;entreprises dans la création et la sécurisation de leur portefeuille d&apos;actifs numériques. Notre règle d&apos;or : <strong>vous ne nous confiez jamais votre argent</strong>. Vous restez propriétaire à 100 % de vos comptes et de votre clé matérielle Ledger.
             </p>
@@ -99,13 +99,13 @@ export default function ConseilCryptoMauricePage() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 pt-4 border-t border-white/10">
-            <div className="p-4 rounded-xl bg-[#141414] border border-[#D4AF37]/40">
+            <div className="p-4 rounded-xl bg-[#141418] border border-[#D4AF37]/40">
               <div className="text-xs font-black text-[#D4AF37] uppercase">Option A · Session DeFi Avancée (+ 5 000 Rs)</div>
               <p className="text-xs text-gray-300 mt-1">
                 Déploiement d&apos;une poche de Stablecoins (USDC/USDT) rémunérée entre 6 % et 9 % par an en Finance Décentralisée avec cloisonnement Rabby Wallet.
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-[#141414] border border-[#D4AF37]/40">
+            <div className="p-4 rounded-xl bg-[#141418] border border-[#D4AF37]/40">
               <div className="text-xs font-black text-[#D4AF37] uppercase">Option B · Consultation Fiscalité Crypto (Sur devis)</div>
               <p className="text-xs text-gray-300 mt-1">
                 Analyse de votre régime fiscal selon votre pays de résidence (Île Maurice, France, Europe, expatriation) et structuration des conversions.
@@ -119,7 +119,7 @@ export default function ConseilCryptoMauricePage() {
             </div>
             <a
               href="/#reservation"
-              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C770] text-[#0A0A0A] font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg"
+              className="btn-gold-primary px-6 py-3.5 rounded-xl font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg"
             >
               Prendre rendez-vous avec David Birota <ArrowRight className="h-4 w-4" />
             </a>

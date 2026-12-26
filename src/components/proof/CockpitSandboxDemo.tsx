@@ -54,7 +54,7 @@ const DEMO_POSITIONS: DemoPosition[] = [
     pnlPct: -0.8,
     zone: 'BREAKEVEN',
     weightPct: 18,
-    color: '#FAF6EE',
+    color: '#F5F5F7',
   },
   {
     symbol: 'USDC / EURC',
@@ -151,12 +151,12 @@ export default function CockpitSandboxDemo() {
   return (
     <div
       id="cockpit-demo"
-      className="rounded-2xl bg-[#0B0B0D] text-[#FAF6EE] border-2 border-[#D4AF37]/60 shadow-[0_30px_70px_-15px_rgba(11,11,13,0.85)] overflow-hidden"
+      className="rounded-2xl bg-[#0A0A0A] text-[#F5F5F7] border-2 border-[#D4AF37]/60 shadow-[0_30px_70px_-15px_rgba(11,11,13,0.85)] overflow-hidden"
     >
       {/* Top Demo Banner */}
       <div className="bg-[#141418] border-b border-[#D4AF37]/30 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37] text-[#0B0B0D] font-black shadow-md">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37] text-[#0A0A0A] font-black shadow-md">
             <Eye className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
@@ -168,18 +168,18 @@ export default function CockpitSandboxDemo() {
                 Lecture Seule · Anonymisé
               </span>
             </div>
-            <p className="text-xs text-[#FAF6EE]/70 mt-0.5">
+            <p className="text-xs text-[#F5F5F7]/70 mt-0.5">
               Portefeuille modèle de démonstration (185 000 €) · Aucune connexion ni clé privée requise
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="rounded-lg bg-[#0B0B0D] border border-[#D4AF37]/40 px-3.5 py-2 text-right">
-            <p className="text-[10px] uppercase tracking-wider text-[#FAF6EE]/60">Score de Souveraineté</p>
+          <div className="rounded-lg bg-[#0A0A0A] border border-[#D4AF37]/40 px-3.5 py-2 text-right">
+            <p className="text-[10px] uppercase tracking-wider text-[#F5F5F7]/60">Score de Souveraineté</p>
             <p className="text-lg font-black text-[#D4AF37]">92 / 100</p>
           </div>
-          <div className="hidden sm:flex items-center gap-1.5 rounded-lg bg-[#0B0B0D] border border-emerald-500/30 px-3 py-2 text-[11px] font-semibold text-emerald-300">
+          <div className="hidden sm:flex items-center gap-1.5 rounded-lg bg-[#0A0A0A] border border-emerald-500/30 px-3 py-2 text-[11px] font-semibold text-emerald-300">
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
             Zéro signature · Zéro mandat
           </div>
@@ -187,38 +187,38 @@ export default function CockpitSandboxDemo() {
       </div>
 
       {/* KPI Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 bg-[#0B0B0D] border-b border-white/10">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 bg-[#0A0A0A] border-b border-white/10">
         <div className="rounded-xl bg-[#141418] border border-[#D4AF37]/25 p-4">
-          <p className="text-[11px] uppercase tracking-wider text-[#FAF6EE]/65">Patrimoine Consolidé</p>
-          <p className="mt-1 text-2xl font-black text-[#FAF6EE]">185 000 €</p>
+          <p className="text-[11px] uppercase tracking-wider text-[#F5F5F7]/65">Patrimoine Consolidé</p>
+          <p className="mt-1 text-2xl font-black text-[#F5F5F7]">185 000 €</p>
           <p className="mt-1 text-[11px] text-emerald-400">100 % en auto-garde (0 € CEX)</p>
         </div>
         <div className="rounded-xl bg-[#141418] border border-[#D4AF37]/25 p-4">
-          <p className="text-[11px] uppercase tracking-wider text-[#FAF6EE]/65">Répartition Cible</p>
+          <p className="text-[11px] uppercase tracking-wider text-[#F5F5F7]/65">Répartition Cible</p>
           <p className="mt-1 text-lg sm:text-xl font-black text-[#D4AF37]">52 % BTC · 18 % ETH · 30 % DeFi</p>
-          <p className="mt-1 text-[11px] text-[#FAF6EE]/65">96,2 k€ / 33,3 k€ / 55,5 k€</p>
+          <p className="mt-1 text-[11px] text-[#F5F5F7]/65">96,2 k€ / 33,3 k€ / 55,5 k€</p>
         </div>
         <div className="rounded-xl bg-[#141418] border border-[#D4AF37]/25 p-4">
-          <p className="text-[11px] uppercase tracking-wider text-[#FAF6EE]/65">Rendement Annuel Projeté</p>
+          <p className="text-[11px] uppercase tracking-wider text-[#F5F5F7]/65">Rendement Annuel Projeté</p>
           <p className="mt-1 text-2xl font-black text-emerald-400">~{projectedAnnualYieldEur.toLocaleString('fr-FR')} €/an</p>
-          <p className="mt-1 text-[11px] text-[#FAF6EE]/65">7,8 % APR indicatif sur dollars numériques (stablecoins)</p>
+          <p className="mt-1 text-[11px] text-[#F5F5F7]/65">7,8 % APR indicatif sur dollars numériques (stablecoins)</p>
         </div>
         <div className="rounded-xl bg-[#141418] border border-[#D4AF37]/25 p-4">
-          <p className="text-[11px] uppercase tracking-wider text-[#FAF6EE]/65">Risque de Contrepartie</p>
-          <p className="mt-1 text-2xl font-black text-[#FAF6EE]">0 €</p>
+          <p className="text-[11px] uppercase tracking-wider text-[#F5F5F7]/65">Risque de Contrepartie</p>
+          <p className="mt-1 text-2xl font-black text-[#F5F5F7]">0 €</p>
           <p className="mt-1 text-[11px] text-[#D4AF37]">Ledger + Rabby · Post-MiCA</p>
         </div>
       </div>
 
       {/* Interactive Tabs */}
-      <div className="px-6 pt-5 bg-[#0B0B0D] border-b border-white/10 flex flex-wrap gap-2">
+      <div className="px-6 pt-5 bg-[#0A0A0A] border-b border-white/10 flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => setActiveTab('patrimoine')}
-          className={`inline-flex items-center gap-2 rounded-t-lg px-4 py-2.5 text-xs font-black uppercase tracking-wider transition ${
+          className={`inline-flex items-center gap-2 rounded-t-lg px-4 py-2.5 text-xs font-black uppercase tracking-wider transition-[transform,background-color,color,border-color] duration-150 ease-emil-out active:scale-[0.97] ${
             activeTab === 'patrimoine'
-              ? 'bg-[#D4AF37] text-[#0B0B0D]'
-              : 'bg-[#141418] text-[#FAF6EE]/75 hover:text-[#D4AF37] border border-b-0 border-white/10'
+              ? 'bg-[#D4AF37] text-[#0A0A0A]'
+              : 'bg-[#141418] text-[#F5F5F7]/75 hover:text-[#D4AF37] border border-b-0 border-[#1D1D24]'
           }`}
         >
           <Wallet className="h-3.5 w-3.5" aria-hidden="true" /> Patrimoine &amp; Souveraineté
@@ -226,10 +226,10 @@ export default function CockpitSandboxDemo() {
         <button
           type="button"
           onClick={() => setActiveTab('defi')}
-          className={`inline-flex items-center gap-2 rounded-t-lg px-4 py-2.5 text-xs font-black uppercase tracking-wider transition ${
+          className={`inline-flex items-center gap-2 rounded-t-lg px-4 py-2.5 text-xs font-black uppercase tracking-wider transition-[transform,background-color,color,border-color] duration-150 ease-emil-out active:scale-[0.97] ${
             activeTab === 'defi'
-              ? 'bg-[#D4AF37] text-[#0B0B0D]'
-              : 'bg-[#141418] text-[#FAF6EE]/75 hover:text-[#D4AF37] border border-b-0 border-white/10'
+              ? 'bg-[#D4AF37] text-[#0A0A0A]'
+              : 'bg-[#141418] text-[#F5F5F7]/75 hover:text-[#D4AF37] border border-b-0 border-[#1D1D24]'
           }`}
         >
           <Coins className="h-3.5 w-3.5" aria-hidden="true" /> Suivi Blockchain &amp; Finance Décentralisée
@@ -237,10 +237,10 @@ export default function CockpitSandboxDemo() {
         <button
           type="button"
           onClick={() => setActiveTab('sortie')}
-          className={`inline-flex items-center gap-2 rounded-t-lg px-4 py-2.5 text-xs font-black uppercase tracking-wider transition ${
+          className={`inline-flex items-center gap-2 rounded-t-lg px-4 py-2.5 text-xs font-black uppercase tracking-wider transition-[transform,background-color,color,border-color] duration-150 ease-emil-out active:scale-[0.97] ${
             activeTab === 'sortie'
-              ? 'bg-[#D4AF37] text-[#0B0B0D]'
-              : 'bg-[#141418] text-[#FAF6EE]/75 hover:text-[#D4AF37] border border-b-0 border-white/10'
+              ? 'bg-[#D4AF37] text-[#0A0A0A]'
+              : 'bg-[#141418] text-[#F5F5F7]/75 hover:text-[#D4AF37] border border-b-0 border-[#1D1D24]'
           }`}
         >
           <Target className="h-3.5 w-3.5" aria-hidden="true" /> Plan de Sortie &amp; Journal Comptable
@@ -253,10 +253,10 @@ export default function CockpitSandboxDemo() {
           <div className="grid gap-6 lg:grid-cols-[1.45fr_1fr]">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-headline text-xl font-bold text-[#FAF6EE]">
+                <h3 className="font-headline text-xl font-bold text-[#F5F5F7]">
                   Positions suivies actif par actif (PRU &amp; Zones)
                 </h3>
-                <span className="text-[11px] text-[#FAF6EE]/60">Bande Breakeven ±2 %</span>
+                <span className="text-[11px] text-[#F5F5F7]/60">Bande Breakeven ±2 %</span>
               </div>
 
               <div className="space-y-3">
@@ -269,7 +269,7 @@ export default function CockpitSandboxDemo() {
                       <div>
                         <div className="flex items-center gap-2">
                           <span className="font-black text-white">{pos.symbol}</span>
-                          <span className="text-xs text-[#FAF6EE]/70">{pos.label}</span>
+                          <span className="text-xs text-[#F5F5F7]/70">{pos.label}</span>
                         </div>
                         <p className="text-[11px] text-[#D4AF37]/85 mt-0.5">{pos.custody}</p>
                       </div>
@@ -290,7 +290,7 @@ export default function CockpitSandboxDemo() {
                             {pos.zone} ({pos.pnlPct >= 0 ? '+' : ''}
                             {pos.pnlPct} %)
                           </span>
-                          <span className="text-[11px] text-[#FAF6EE]/60">
+                          <span className="text-[11px] text-[#F5F5F7]/60">
                             PRU {pos.pruEur.toLocaleString('fr-FR')} €
                           </span>
                         </div>
@@ -327,16 +327,16 @@ export default function CockpitSandboxDemo() {
                         <Tooltip
                           formatter={(val: any) => `${Number(val).toLocaleString('fr-FR')} €`}
                           contentStyle={{
-                            backgroundColor: '#0B0B0D',
+                            backgroundColor: '#0A0A0A',
                             borderColor: '#D4AF37',
-                            color: '#FAF6EE',
+                            color: '#F5F5F7',
                             fontSize: '12px',
                           }}
                         />
                       </PieChart>
                     </ResponsiveContainer>
                   ) : (
-                    <div className="h-full flex items-center justify-center text-xs text-[#FAF6EE]/50">
+                    <div className="h-full flex items-center justify-center text-xs text-[#F5F5F7]/50">
                       Chargement du graphique...
                     </div>
                   )}
@@ -345,13 +345,13 @@ export default function CockpitSandboxDemo() {
 
               <div className="space-y-2.5 mt-2">
                 {DEMO_ALERTS.map((al) => (
-                  <div key={al.title} className="rounded-lg bg-[#0B0B0D] border border-white/10 p-3">
+                  <div key={al.title} className="rounded-lg bg-[#0A0A0A] border border-white/10 p-3">
                     <div className="flex items-center justify-between text-[10px] font-bold">
                       <span className="text-[#D4AF37]">{al.level}</span>
-                      <span className="text-[#FAF6EE]/50">{al.time}</span>
+                      <span className="text-[#F5F5F7]/50">{al.time}</span>
                     </div>
                     <p className="text-xs font-bold text-white mt-0.5">{al.title}</p>
-                    <p className="text-[11px] text-[#FAF6EE]/65 mt-0.5">{al.detail}</p>
+                    <p className="text-[11px] text-[#F5F5F7]/65 mt-0.5">{al.detail}</p>
                   </div>
                 ))}
               </div>
@@ -363,10 +363,10 @@ export default function CockpitSandboxDemo() {
           <div className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="font-headline text-xl font-bold text-[#FAF6EE]">
+                <h3 className="font-headline text-xl font-bold text-[#F5F5F7]">
                   Suivi Blockchain &amp; Finance Décentralisée · Trésorerie Dollars numériques (Stablecoins) (55 500 €)
                 </h3>
-                <p className="text-xs text-[#FAF6EE]/70 mt-1">
+                <p className="text-xs text-[#F5F5F7]/70 mt-1">
                   Agrégation en lecture seule sur protocoles audités · Zéro levier, zéro verrouillage long, retrait sur hardware wallet à tout instant.
                 </p>
               </div>
@@ -389,11 +389,11 @@ export default function CockpitSandboxDemo() {
                       <span className="text-lg font-black text-emerald-400">{pool.netApr} % APR</span>
                     </div>
                     <h4 className="mt-2 font-bold text-white">{pool.protocol}</h4>
-                    <p className="mt-1 text-xs text-[#FAF6EE]/70">
+                    <p className="mt-1 text-xs text-[#F5F5F7]/70">
                       Montant suivi : <strong className="text-white">{pool.allocatedEur.toLocaleString('fr-FR')} €</strong>
                     </p>
-                    <p className="text-xs text-[#FAF6EE]/70">TVL du protocole : {pool.tvlUsd}</p>
-                    <p className="text-[11px] text-[#FAF6EE]/60 mt-2">Audits : {pool.audits}</p>
+                    <p className="text-xs text-[#F5F5F7]/70">TVL du protocole : {pool.tvlUsd}</p>
+                    <p className="text-[11px] text-[#F5F5F7]/60 mt-2">Audits : {pool.audits}</p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-white/10 text-[11px] font-semibold text-emerald-300 flex items-center gap-1.5">
                     <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -411,7 +411,7 @@ export default function CockpitSandboxDemo() {
               <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#D4AF37]">
                 <Sparkles className="h-4 w-4" aria-hidden="true" /> Simulateur de Plan de Sortie par Paliers
               </div>
-              <p className="text-xs text-[#FAF6EE]/75 leading-relaxed">
+              <p className="text-xs text-[#F5F5F7]/75 leading-relaxed">
                 Définissez votre scénario d&apos;appréciation BTC/ETH à froid pour visualiser la sécurisation automatique vers votre poche de dollars numériques (stablecoins) productive :
               </p>
 
@@ -430,7 +430,7 @@ export default function CockpitSandboxDemo() {
                   aria-label="Multiplicateur cycle cible"
                   className="w-full accent-[#D4AF37] cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-[#FAF6EE]/50">
+                <div className="flex justify-between text-[10px] text-[#F5F5F7]/50">
                   <span>×1.00 (Base actuelle)</span>
                   <span>×1.50</span>
                   <span>×2.20</span>
@@ -438,26 +438,26 @@ export default function CockpitSandboxDemo() {
               </div>
 
               <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="rounded-lg bg-[#0B0B0D] border border-white/10 p-3">
-                  <p className="text-[10px] uppercase text-[#FAF6EE]/60">Valorisation projetée</p>
+                <div className="rounded-lg bg-[#0A0A0A] border border-white/10 p-3">
+                  <p className="text-[10px] uppercase text-[#F5F5F7]/60">Valorisation projetée</p>
                   <p className="text-lg font-black text-white">
                     {exitPlanSimulation.projectedTotal.toLocaleString('fr-FR')} €
                   </p>
                 </div>
-                <div className="rounded-lg bg-[#0B0B0D] border border-[#D4AF37]/30 p-3">
-                  <p className="text-[10px] uppercase text-[#FAF6EE]/60">Prise de profits sécurisée (35 %)</p>
+                <div className="rounded-lg bg-[#0A0A0A] border border-[#D4AF37]/30 p-3">
+                  <p className="text-[10px] uppercase text-[#F5F5F7]/60">Prise de profits sécurisée (35 %)</p>
                   <p className="text-lg font-black text-[#D4AF37]">
                     +{exitPlanSimulation.takeProfitSlice.toLocaleString('fr-FR')} €
                   </p>
                 </div>
-                <div className="rounded-lg bg-[#0B0B0D] border border-white/10 p-3">
-                  <p className="text-[10px] uppercase text-[#FAF6EE]/60">Nouvelle réserve en dollars numériques (stablecoins)</p>
+                <div className="rounded-lg bg-[#0A0A0A] border border-white/10 p-3">
+                  <p className="text-[10px] uppercase text-[#F5F5F7]/60">Nouvelle réserve en dollars numériques (stablecoins)</p>
                   <p className="text-lg font-black text-emerald-400">
                     {exitPlanSimulation.newStableReserve.toLocaleString('fr-FR')} €
                   </p>
                 </div>
-                <div className="rounded-lg bg-[#0B0B0D] border border-white/10 p-3">
-                  <p className="text-[10px] uppercase text-[#FAF6EE]/60">Cash-flow DeFi estimé</p>
+                <div className="rounded-lg bg-[#0A0A0A] border border-white/10 p-3">
+                  <p className="text-[10px] uppercase text-[#F5F5F7]/60">Cash-flow DeFi estimé</p>
                   <p className="text-lg font-black text-emerald-300">
                     ~{exitPlanSimulation.newAnnualCashflow.toLocaleString('fr-FR')} €/an
                   </p>
@@ -471,21 +471,21 @@ export default function CockpitSandboxDemo() {
                   <span className="text-xs font-black uppercase tracking-wider text-[#D4AF37]">
                     Journal Comptable &amp; Relevé Annuel
                   </span>
-                  <span className="text-[11px] text-[#FAF6EE]/60">Format Bilan Trimestriel PDF</span>
+                  <span className="text-[11px] text-[#F5F5F7]/60">Format Bilan Trimestriel PDF</span>
                 </div>
-                <p className="text-xs text-[#FAF6EE]/75 leading-relaxed">
+                <p className="text-xs text-[#F5F5F7]/75 leading-relaxed">
                   Chaque trimestre ou avant un échange avec votre expert-comptable, générez un relevé synthétique des positions suivies, des PRU validés et de vos paliers écrits.
                 </p>
-                <div className="rounded-lg bg-[#0B0B0D] border border-[#D4AF37]/25 p-4 text-xs space-y-2 font-mono">
-                  <div className="flex justify-between text-[#FAF6EE]/80">
+                <div className="rounded-lg bg-[#0A0A0A] border border-[#D4AF37]/25 p-4 text-xs space-y-2 font-mono">
+                  <div className="flex justify-between text-[#F5F5F7]/80">
                     <span>Total portefeuille suivi (lecture seule)</span>
                     <span className="font-bold text-white">{totalEur.toLocaleString('fr-FR')} €</span>
                   </div>
-                  <div className="flex justify-between text-[#FAF6EE]/80">
+                  <div className="flex justify-between text-[#F5F5F7]/80">
                     <span>Exposition plateformes centralisées</span>
                     <span className="font-bold text-emerald-400">0 € (Conforme)</span>
                   </div>
-                  <div className="flex justify-between text-[#FAF6EE]/80">
+                  <div className="flex justify-between text-[#F5F5F7]/80">
                     <span>Score Souveraineté Non-Custodiale</span>
                     <span className="font-bold text-[#D4AF37]">92 / 100</span>
                   </div>
@@ -496,7 +496,7 @@ export default function CockpitSandboxDemo() {
                 <button
                   type="button"
                   onClick={() => setExportGenerated(true)}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-5 py-3 text-xs font-black uppercase tracking-wider text-[#0B0B0D] transition hover:brightness-110"
+                  className="btn-gold-primary w-full inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-xs font-black uppercase tracking-wider shadow-md"
                 >
                   <FileDown className="h-4 w-4" aria-hidden="true" />
                   Simuler l&apos;export Relevé Comptable / Expert-Comptable
@@ -512,7 +512,7 @@ export default function CockpitSandboxDemo() {
           </div>
         )}
 
-        <div className="rounded-xl bg-[#141418] border border-white/10 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[11px] text-[#FAF6EE]/70">
+        <div className="rounded-xl bg-[#141418] border border-white/10 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[11px] text-[#F5F5F7]/70">
           <span className="inline-flex items-center gap-1.5">
             <AlertTriangle className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
             Données de démonstration anonymisées · Outil d&apos;analyse en lecture seule sans gestion sous mandat (post-MiCA).

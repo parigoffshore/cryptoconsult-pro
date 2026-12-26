@@ -270,7 +270,7 @@ export default function CryptoSimulator() {
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-xl border border-white/10 bg-[#0E0E12] p-4 md:col-span-2">
+          <div className="rounded-xl border border-white/10 bg-[#141418] p-4 md:col-span-2">
             <h3 className="font-headline text-2xl text-white">
               Profil {profileMeta.label} · {profileMeta.subtitle}
             </h3>
@@ -278,7 +278,7 @@ export default function CryptoSimulator() {
               {profileMeta.summary}
             </p>
           </div>
-          <div className="rounded-xl border border-[#10B981]/40 bg-[#0E0E12] p-4 flex flex-col justify-center">
+          <div className="rounded-xl border border-[#10B981]/40 bg-[#141418] p-4 flex flex-col justify-center">
             <span className="text-[10px] font-black uppercase tracking-widest text-[#10B981]">
               Rendement Annuel Indicatif
             </span>
@@ -292,7 +292,7 @@ export default function CryptoSimulator() {
         </div>
 
         {/* Répartition détaillée poche par poche */}
-        <div className="rounded-xl border border-white/10 bg-[#0E0E12] p-5 space-y-3">
+        <div className="rounded-xl border border-white/10 bg-[#141418] p-5 space-y-3">
           <div className="text-[10px] font-black uppercase tracking-widest text-[#D4AF37]">
             Allocation Cible Non-Custodiale Recommandée
           </div>
@@ -300,7 +300,7 @@ export default function CryptoSimulator() {
             {submissionResult.allocationPlan.buckets.map((b) => (
               <div
                 key={b.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#14141C] px-3.5 py-2.5 text-xs"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#1D1D24] px-3.5 py-2.5 text-xs"
               >
                 <div className="flex items-center gap-2.5">
                   <span className={`h-2.5 w-2.5 rounded-full ${getBucketBarColor(b.category)}`} />
@@ -325,7 +325,7 @@ export default function CryptoSimulator() {
           className={`p-5 rounded-xl border-2 space-y-3 ${
             isHighTicket
               ? 'bg-[#121910] border-[#10B981]/60'
-              : 'bg-[#14141C] border-[#D4AF37]/50'
+              : 'bg-[#1D1D24] border-[#D4AF37]/50'
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -355,7 +355,7 @@ export default function CryptoSimulator() {
             <a
               href={profileMeta.pdfUrl}
               download
-              className="py-3.5 px-5 rounded-xl border border-[#D4AF37]/60 bg-[#0A0A0B] text-[#D4AF37] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-[#14141C]"
+              className="py-3.5 px-5 rounded-xl border border-[#D4AF37]/60 bg-[#0A0A0B] text-[#D4AF37] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-[#1D1D24]"
             >
               <Download className="h-4 w-4" aria-hidden="true" /> Plan PDF ({profileMeta.pdfLabel})
             </a>
@@ -389,7 +389,7 @@ export default function CryptoSimulator() {
       {/* ÉTAPE 1 : CURSEUR CAPITAL + PROFIL + PROJECTION TEMPS RÉEL */}
       <div className="space-y-6">
         {/* Curseur Capital */}
-        <div className="rounded-xl border border-white/10 bg-[#0E0E12] p-5 space-y-4">
+        <div className="rounded-xl border border-white/10 bg-[#141418] p-5 space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <label htmlFor="capital-slider" className="text-xs font-black uppercase tracking-widest text-[#D4AF37]">
               1. Capital à structurer
@@ -425,7 +425,7 @@ export default function CryptoSimulator() {
                 className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                   capitalEur === preset
                     ? 'bg-[#D4AF37] text-[#0A0A0B]'
-                    : 'border border-white/15 bg-[#14141C] text-gray-300 hover:border-[#D4AF37]/60'
+                    : 'border border-white/15 bg-[#1D1D24] text-gray-300 hover:border-[#D4AF37]/60'
                 }`}
               >
                 {preset >= 500_000 ? '500k €+' : `${preset / 1000}k €`}
@@ -453,8 +453,8 @@ export default function CryptoSimulator() {
                   }}
                   className={`rounded-xl p-4 text-left transition border ${
                     selected
-                      ? 'border-[#D4AF37] bg-[#14141C] shadow-[0_0_20px_rgba(212,175,55,0.18)]'
-                      : 'border-white/10 bg-[#0E0E12] hover:border-[#D4AF37]/50'
+                      ? 'border-[#D4AF37] bg-[#1D1D24] shadow-[0_0_20px_rgba(212,175,55,0.18)]'
+                      : 'border-white/10 bg-[#141418] hover:border-[#D4AF37]/50'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -481,7 +481,7 @@ export default function CryptoSimulator() {
                 markSimulatorStart('horizon');
                 setHorizon(e.target.value);
               }}
-              className="w-full rounded-xl border border-white/15 bg-[#0E0E12] px-3.5 py-2.5 text-xs text-white focus:border-[#D4AF37] focus:outline-none"
+              className="w-full rounded-xl border border-white/15 bg-[#141418] px-3.5 py-2.5 text-xs text-white focus:border-[#D4AF37] focus:outline-none"
             >
               {HORIZON_OPTIONS.map((opt) => (
                 <option key={opt} value={opt}>
@@ -501,7 +501,7 @@ export default function CryptoSimulator() {
                 markSimulatorStart('objective');
                 setObjective(e.target.value);
               }}
-              className="w-full rounded-xl border border-white/15 bg-[#0E0E12] px-3.5 py-2.5 text-xs text-white focus:border-[#D4AF37] focus:outline-none"
+              className="w-full rounded-xl border border-white/15 bg-[#141418] px-3.5 py-2.5 text-xs text-white focus:border-[#D4AF37] focus:outline-none"
             >
               {OBJECTIVE_OPTIONS.map((opt) => (
                 <option key={opt} value={opt}>
@@ -513,7 +513,7 @@ export default function CryptoSimulator() {
         </div>
 
         {/* Projection en Temps Réel */}
-        <div className="rounded-xl border border-[#D4AF37]/40 bg-[#0E0E12] p-5 space-y-4">
+        <div className="rounded-xl border border-[#D4AF37]/40 bg-[#141418] p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="text-[10px] font-black uppercase tracking-widest text-[#D4AF37]">
@@ -536,12 +536,12 @@ export default function CryptoSimulator() {
           </div>
 
           {/* Barre segmentée */}
-          <div className="flex h-3 w-full overflow-hidden rounded-full bg-[#14141C]">
+          <div className="flex h-3 w-full overflow-hidden rounded-full bg-[#1D1D24]">
             {livePlan.buckets.map((b) => (
               <div
                 key={b.id}
                 style={{ width: `${b.pct}%` }}
-                className={`${getBucketBarColor(b.category)} h-full transition-all duration-300`}
+                className={`${getBucketBarColor(b.category)} h-full transition-[width] duration-200 ease-emil-out`}
                 title={`${b.label}: ${b.pct}%`}
               />
             ))}
@@ -551,7 +551,7 @@ export default function CryptoSimulator() {
             {livePlan.buckets.map((b) => (
               <div
                 key={b.id}
-                className="rounded-lg border border-white/10 bg-[#14141C] px-3 py-2 flex flex-col justify-between"
+                className="rounded-lg border border-white/10 bg-[#1D1D24] px-3 py-2 flex flex-col justify-between"
               >
                 <div className="flex items-center gap-1.5 text-gray-300 font-semibold">
                   <span className={`h-2 w-2 rounded-full shrink-0 ${getBucketBarColor(b.category)}`} />
@@ -571,7 +571,7 @@ export default function CryptoSimulator() {
               {pulse.yields.top3SafePools.map((pool, i) => (
                 <span
                   key={`${pool.protocol}-${pool.symbol}-${i}`}
-                  className="rounded bg-[#14141C] border border-white/10 px-2 py-0.5 text-gray-300"
+                  className="rounded bg-[#1D1D24] border border-white/10 px-2 py-0.5 text-gray-300"
                 >
                   {pool.protocol} ({pool.chain}) · {pool.symbol} :{' '}
                   <strong className="text-[#10B981]">
@@ -600,7 +600,7 @@ export default function CryptoSimulator() {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="rounded-xl border-2 border-[#D4AF37]/60 bg-[#0E0E12] p-5 sm:p-6 space-y-4"
+            className="rounded-xl border-2 border-[#D4AF37]/60 bg-[#141418] p-5 sm:p-6 space-y-4"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#D4AF37]">
@@ -634,7 +634,7 @@ export default function CryptoSimulator() {
                 aria-label="Votre prénom"
                 autoComplete="given-name"
                 maxLength={80}
-                className="w-full rounded-xl border border-[#D4AF37]/40 bg-[#14141C] p-3.5 text-sm text-white placeholder-gray-400 focus:border-[#D4AF37] focus:outline-none"
+                className="w-full rounded-xl border border-[#D4AF37]/40 bg-[#1D1D24] p-3.5 text-sm text-white placeholder-gray-400 focus:border-[#D4AF37] focus:outline-none"
                 required
               />
               <input
@@ -645,7 +645,7 @@ export default function CryptoSimulator() {
                 aria-label="Votre numéro WhatsApp"
                 autoComplete="tel"
                 maxLength={40}
-                className="w-full rounded-xl border border-white/15 bg-[#14141C] p-3.5 text-sm text-white placeholder-gray-400 focus:border-[#D4AF37] focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-[#1D1D24] p-3.5 text-sm text-white placeholder-gray-400 focus:border-[#D4AF37] focus:outline-none"
               />
             </div>
 
@@ -657,7 +657,7 @@ export default function CryptoSimulator() {
               aria-label="Votre adresse email"
               autoComplete="email"
               maxLength={160}
-              className="w-full rounded-xl border border-[#D4AF37]/40 bg-[#14141C] p-3.5 text-sm text-white placeholder-gray-400 focus:border-[#D4AF37] focus:outline-none"
+              className="w-full rounded-xl border border-[#D4AF37]/40 bg-[#1D1D24] p-3.5 text-sm text-white placeholder-gray-400 focus:border-[#D4AF37] focus:outline-none"
               required
             />
 

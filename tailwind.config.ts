@@ -1,6 +1,9 @@
 import type {Config} from 'tailwindcss';
 
 export default {
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   darkMode: ['class'],
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -15,6 +18,12 @@ export default {
         code: ['monospace'],
       },
       colors: {
+        obsidian: 'var(--bg-obsidian)',
+        onyx: 'var(--surface-onyx)',
+        elevated: 'var(--surface-elevated)',
+        'gold-primary': 'var(--gold-primary)',
+        'gold-light': 'var(--gold-light)',
+        'gold-deep': 'var(--gold-deep)',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
@@ -70,6 +79,13 @@ export default {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
+      },
+      transitionDuration: {
+        250: '250ms',
+      },
+      transitionTimingFunction: {
+        'emil-out': 'cubic-bezier(0.23, 1, 0.32, 1)',
+        'emil-drawer': 'cubic-bezier(0.32, 0.72, 0, 1)',
       },
       keyframes: {
         'accordion-down': {
