@@ -28,67 +28,78 @@ export default async function HomePage() {
         <SovereignPulseBanner />
         <section
           id="home"
-          className="relative flex min-h-[calc(100vh-5rem)] items-center px-4 sm:px-6 py-16 md:py-24 text-center"
+          className="relative flex min-h-[calc(100svh-5rem)] items-center px-4 sm:px-6 py-6 sm:py-8 md:py-10 text-center"
         >
           <div className="mx-auto w-full max-w-5xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#D4AF37] shadow-lg mb-6 border border-[#D4AF37]/40">
-              <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#0A0A0A] px-3.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#D4AF37] shadow-lg mb-3 sm:mb-4 border border-[#D4AF37]/40">
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
               Cabinet de Conseil en Stratégie Crypto &amp; Patrimoine · Depuis 2019
             </div>
 
-            <h1 className="font-headline text-4xl font-bold leading-tight text-[#0A0A0A] sm:text-6xl md:text-7xl drop-shadow-sm">
+            <h1 className="font-headline text-3xl sm:text-5xl md:text-6xl font-bold leading-tight text-[#0A0A0A] drop-shadow-sm">
               L&apos;Architecte de votre
               <br />
-              <span className="inline-block mt-2 px-5 py-1 rounded-lg bg-[#0A0A0A] italic text-[#D4AF37] shadow-[0_15px_35px_rgba(0,0,0,0.45)] border border-[#D4AF37]/40">
+              <span className="inline-block mt-1.5 sm:mt-2 px-4 sm:px-5 py-0.5 sm:py-1 rounded-lg bg-[#0A0A0A] italic text-[#D4AF37] shadow-[0_15px_35px_rgba(0,0,0,0.45)] border border-[#D4AF37]/40">
                 Souveraineté Financière
               </span>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-2xl text-base md:text-lg font-medium text-[#1F1703] leading-relaxed">
+            <p className="mx-auto mt-3 sm:mt-4 max-w-2xl text-sm sm:text-base md:text-lg font-medium text-[#1F1703] leading-snug sm:leading-relaxed">
               Protégez, structurez et développez votre patrimoine hors système bancaire grâce à une ingénierie financière sur-mesure alliant discrétion, contrôle Non-Custodial et rendement institutionnel.
             </p>
 
-            <div className="onyx-card mx-auto mt-10 max-w-3xl rounded-2xl p-6 sm:p-8 text-left">
-              <div className="grid gap-6 md:grid-cols-[1.25fr_1fr] items-center">
+            {/* CTA direct above-the-fold sur mobile */}
+            <div className="mt-4 flex flex-col gap-2 sm:hidden">
+              <a
+                href="#simulateur"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0A0A0A] border border-[#D4AF37] px-5 py-3.5 text-xs font-black uppercase tracking-wider text-[#D4AF37] shadow-lg"
+              >
+                <span>Tester mon Profil Investisseur</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="onyx-card mx-auto mt-5 sm:mt-6 max-w-3xl rounded-2xl p-5 sm:p-6 text-left">
+              <div className="grid gap-5 md:grid-cols-[1.25fr_1fr] items-center">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D4AF37] mb-1">
                     Dossier Stratégique Offert
                   </p>
-                  <h2 className="font-headline text-xl sm:text-2xl text-white mb-2">
-                    Téléchargez « Le Plan d'Accumulation Souveraine » (PDF)
+                  <h2 className="font-headline text-lg sm:text-2xl text-white mb-1.5">
+                    Téléchargez « Le Plan d&apos;Accumulation Souveraine » (PDF)
                   </h2>
-                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">
-                    Le guide illustré pour profiter de la phase d'accumulation, investir selon votre budget et sécuriser vos actifs hors système bancaire.
+                  <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-3.5">
+                    Le guide illustré pour profiter de la phase d&apos;accumulation, investir selon votre budget et sécuriser vos actifs hors système bancaire.
                   </p>
                   <LeadForm />
                 </div>
 
-                <div className="flex flex-col gap-3 border-t md:border-t-0 md:border-l border-white/10 pt-5 md:pt-0 md:pl-6">
+                <div className="flex flex-col gap-2.5 border-t md:border-t-0 md:border-l border-white/10 pt-4 md:pt-0 md:pl-6">
                   <p className="text-[11px] font-bold uppercase tracking-widest text-gray-400">
                     Outil de Diagnostic Gratuit
                   </p>
                   <a
                     href="#simulateur"
-                    className="flex items-center justify-between rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#E6C770] px-5 py-3.5 text-xs font-black uppercase tracking-wider text-[#0A0A0A] shadow-md transition hover:brightness-110"
+                    className="flex items-center justify-between rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#E6C770] px-4 py-3 text-xs font-black uppercase tracking-wider text-[#0A0A0A] shadow-md transition hover:brightness-110"
                   >
                     <span>Tester mon Profil Investisseur</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                   <Link
                     href="/etudes-de-cas#cockpit-demo"
-                    className="flex items-center justify-between rounded-lg border border-[#D4AF37]/50 bg-[#141414] px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-[#D4AF37] transition hover:bg-[#1f1f1f]"
+                    className="flex items-center justify-between rounded-lg border border-[#D4AF37]/50 bg-[#141414] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#D4AF37] transition hover:bg-[#1f1f1f]"
                   >
                     <span>Explorer le Tableau de Bord Patrimonial</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <a
                     href="#insights"
-                    className="flex items-center justify-between rounded-lg border border-white/15 bg-[#141414] px-5 py-3 text-xs font-bold uppercase tracking-wider text-gray-200 transition hover:border-[#D4AF37]/40 hover:text-[#D4AF37]"
+                    className="flex items-center justify-between rounded-lg border border-white/15 bg-[#141414] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-gray-200 transition hover:border-[#D4AF37]/40 hover:text-[#D4AF37]"
                   >
                     <span>Nos Notes de Recherche</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
-                  <div className="flex items-center gap-2 text-[11px] text-gray-400 pt-1">
+                  <div className="flex items-center gap-2 text-[11px] text-gray-400 pt-0.5">
                     <CheckCircle2 className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
                     <span>Architecture 100% Non-Custodiale</span>
                   </div>
@@ -293,6 +304,7 @@ export default async function HomePage() {
                       controls
                       playsInline
                       preload="metadata"
+                      poster="/demos/cockpit_demo_poster.jpg"
                       className="h-full w-full object-cover"
                       src="/demos/cockpit_demo_2min.mp4"
                     />
@@ -453,52 +465,6 @@ export default async function HomePage() {
           </div>
         </section>
       </main>
-
-      <footer className="border-t-2 border-[#D4AF37] bg-[#0A0A0A] py-10 text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-8">
-          <div>
-            <p className="text-xs font-black tracking-widest text-white">
-              CRYPTO<span className="text-[#D4AF37]">CONSULT</span> PRO
-            </p>
-            <p className="text-[11px] text-gray-400 mt-1">© 2026 CryptoConsult Pro · Cabinet de Conseil en Stratégie Crypto &amp; Souveraineté Financière</p>
-          </div>
-          <nav aria-label="Navigation pied de page" className="flex flex-wrap items-center gap-6">
-            <Link href="/etudes-de-cas" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">Études de Cas &amp; Démo</Link>
-            <Link href="/services/securite-ledger-auto-garde" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">Sécurité Ledger</Link>
-            <Link href="/services/consultant-defi-rendement" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">Consultant DeFi</Link>
-            <Link href="/services/conseil-crypto-ile-maurice" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">Île Maurice (17 000 Rs)</Link>
-            <Link href="/blog" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">Notes de Recherche</Link>
-            <a href="#simulateur" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">Simulateur</a>
-            <a
-              href="https://www.linkedin.com/in/david-birota-cryptoconsultme/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs text-gray-300 transition-colors hover:text-[#D4AF37]"
-            >
-              <Linkedin className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
-              LinkedIn
-            </a>
-            <a
-              href="https://x.com/ParigOffshore"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs text-gray-300 transition-colors hover:text-[#D4AF37]"
-            >
-              <Twitter className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
-              X
-            </a>
-            <a
-              href="https://instagram.com/coinaisseur"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs text-gray-300 transition-colors hover:text-[#D4AF37]"
-            >
-              <Instagram className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
-              Instagram
-            </a>
-          </nav>
-        </div>
-      </footer>
     </div>
   );
 }

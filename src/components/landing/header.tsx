@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, ShieldCheck, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { GoogleTranslateWidget } from '@/components/google-translate-widget';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -55,15 +54,15 @@ export default function Header() {
         Aller au contenu principal
       </a>
 
-      <div className="container mx-auto flex h-20 items-center px-4 md:px-6">
-        <div className="flex basis-1/3 justify-start">
-          <Link href="/" className="flex items-center gap-2 text-sm font-black tracking-[0.14em] text-white">
-            <ShieldCheck className="h-5 w-5 text-[#D4AF37]" aria-hidden="true" />
+      <div className="container mx-auto flex h-20 items-center justify-between gap-4 px-4 md:px-6">
+        <div className="flex shrink-0 items-center justify-start md:basis-1/3">
+          <Link href="/" className="flex items-center gap-2 whitespace-nowrap text-sm font-black tracking-[0.14em] text-white">
+            <ShieldCheck className="h-5 w-5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
             <span>CRYPTO<span className="text-[#D4AF37]">CONSULT</span> PRO</span>
           </Link>
         </div>
 
-        <div className="hidden basis-1/3 justify-center md:flex">
+        <div className="hidden md:basis-1/3 justify-center md:flex">
           <nav aria-label="Navigation principale" className="flex items-center gap-7 text-xs font-bold uppercase tracking-widest">
             {navLinks.filter((link) => !link.external).map((link) => (
               <Link
@@ -77,8 +76,7 @@ export default function Header() {
           </nav>
         </div>
 
-        <div className="flex basis-1/3 items-center justify-end gap-3">
-          <GoogleTranslateWidget />
+        <div className="flex shrink-0 items-center justify-end gap-3 md:basis-1/3">
           <Link
             href="/#reservation"
             className="hidden rounded-md bg-gradient-to-r from-[#D4AF37] via-[#F3E0A2] to-[#C59B27] px-5 py-2.5 text-xs font-black uppercase tracking-wider text-[#0A0A0A] shadow-md transition hover:brightness-110 md:inline-flex"

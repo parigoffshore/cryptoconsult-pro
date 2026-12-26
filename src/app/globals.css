@@ -9,7 +9,6 @@ html {
 body {
   font-family: var(--font-pt-sans), system-ui, -apple-system, sans-serif;
   font-size-adjust: from-font;
-  top: 0 !important;
   background-color: #D4AF37;
   background-image:
     radial-gradient(circle at 50% 0%, rgba(255, 248, 220, 0.55) 0%, transparent 65%),
@@ -27,11 +26,6 @@ body {
 .cv-section {
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
-}
-
-/* Hide Google Translate original widget */
-#google_translate_element, .goog-te-banner-frame {
-  display: none !important;
 }
 
 @layer base {

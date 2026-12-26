@@ -10,6 +10,15 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/audit",
+        destination: "/services/securite-ledger-auto-garde",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

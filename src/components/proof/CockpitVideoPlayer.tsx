@@ -23,6 +23,7 @@ export default function CockpitVideoPlayer() {
           controls
           playsInline
           preload="metadata"
+          poster="/demos/cockpit_demo_poster.jpg"
           className="h-full w-full object-cover"
           src="/demos/cockpit_demo_2min.mp4"
         >
@@ -32,15 +33,15 @@ export default function CockpitVideoPlayer() {
 
       <div className="mt-5 grid gap-3 sm:grid-cols-3 text-xs">
         <div className="rounded-lg bg-[#141418] border border-white/10 p-3">
-          <p className="font-black text-[#D4AF37]">00:00 — 00:40 · Architecture</p>
+          <p className="font-black text-[#D4AF37]">00:00 — 00:30 · Architecture</p>
           <p className="text-[#FAF6EE]/75 mt-1">Patrimoine consolidé en cold wallet et Score de Souveraineté en direct.</p>
         </div>
         <div className="rounded-lg bg-[#141418] border border-white/10 p-3">
-          <p className="font-black text-[#D4AF37]">00:35 — 01:05 · Suivi Blockchain &amp; Finance Décentralisée</p>
+          <p className="font-black text-[#D4AF37]">00:30 — 01:00 · Suivi Blockchain &amp; Finance Décentralisée</p>
           <p className="text-[#FAF6EE]/75 mt-1">Trésorerie en dollars numériques (stablecoins) auditée, liquidité des pools et alertes anomalies.</p>
         </div>
         <div className="rounded-lg bg-[#141418] border border-white/10 p-3">
-          <p className="font-black text-[#D4AF37]">01:05 — 01:40 · Plan de Sortie &amp; Journal Comptable</p>
+          <p className="font-black text-[#D4AF37]">01:00 — 01:26 · Plan de Sortie &amp; Journal Comptable</p>
           <p className="text-[#FAF6EE]/75 mt-1">Paliers définis à froid et export clair pour votre expert-comptable.</p>
         </div>
       </div>

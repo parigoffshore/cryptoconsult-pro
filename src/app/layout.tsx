@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import type { ReactNode } from 'react';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/landing/header';
+import Footer from '@/components/landing/footer';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 
 export const metadata: Metadata = {
@@ -74,6 +75,7 @@ export default function RootLayout({
         <Toaster />
         <Header />
         {children}
+        <Footer />
         <GoogleAnalytics />
       </body>
     </html>

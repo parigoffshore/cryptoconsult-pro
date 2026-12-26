@@ -41,7 +41,7 @@ export default function EtudesDeCasPage() {
             </span>
             <h1 className="mt-4 font-headline text-4xl sm:text-5xl md:text-6xl font-bold text-[#0B0B0D] leading-tight">
               Preuves d&apos;Architecture &amp;{' '}
-              <span className="inline-block rounded-lg bg-[#0B0B0D] px-4 py-1 italic text-[#D4AF37]">
+              <span className="inline-block mt-2 rounded-lg bg-[#0B0B0D] px-4 py-1 italic text-[#D4AF37]">
                 Tableau de Bord Patrimonial
               </span>
             </h1>

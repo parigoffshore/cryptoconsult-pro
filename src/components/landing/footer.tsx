@@ -1,50 +1,65 @@
 import Link from 'next/link';
-import { Linkedin } from 'lucide-react';
-import { Logo } from '@/components/logo';
-import { XIcon } from '@/components/x-icon';
+import { Instagram, Linkedin, Twitter } from 'lucide-react';
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="bg-primary text-primary-foreground">
-      <div className="container mx-auto px-4 md:px-6 py-12">
-        <div className="grid md:grid-cols-3 gap-8">
-          <div className="md:col-span-1">
-            <div className="bg-black rounded-md inline-block p-2">
-                <Logo />
-            </div>
-            <p className="mt-4 text-sm text-primary-foreground/70">
-              Expert crypto consulting to navigate the world of digital assets.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 md:col-span-2 gap-8">
-            <div>
-              <h4 className="font-semibold tracking-wider uppercase mb-4">Navigate</h4>
-              <ul className="space-y-2">
-                <li><Link href="#services" className="text-sm text-primary-foreground/70 hover:text-white">Services</Link></li>
-                <li><Link href="/blog" className="text-sm text-primary-foreground/70 hover:text-white">Blog</Link></li>
-                <li><Link href="#team" className="text-sm text-primary-foreground/70 hover:text-white">Team</Link></li>
-                <li><Link href="#testimonials" className="text-sm text-primary-foreground/70 hover:text-white">Testimonials</Link></li>
-                <li><Link href="#contact" className="text-sm text-primary-foreground/70 hover:text-white">Contact</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold tracking-wider uppercase mb-4">Connect</h4>
-              <div className="flex space-x-4">
-                <Link href="https://x.com/ParigOffshore" aria-label="X (formerly Twitter)">
-                  <XIcon className="h-6 w-6 text-primary-foreground/70 hover:text-white" />
-                </Link>
-                <Link href="https://www.linkedin.com/in/david-birota-cryptoconsultme/" aria-label="LinkedIn">
-                  <Linkedin className="h-6 w-6 text-primary-foreground/70 hover:text-white" />
-                </Link>
-              </div>
-            </div>
-          </div>
+    <footer className="border-t-2 border-[#D4AF37] bg-[#0A0A0A] py-10 text-white">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-8">
+        <div>
+          <p className="text-xs font-black tracking-widest text-white">
+            CRYPTO<span className="text-[#D4AF37]">CONSULT</span> PRO
+          </p>
+          <p className="text-[11px] text-gray-400 mt-1">
+            © 2026 CryptoConsult Pro · David Birota · Cabinet de Conseil en Stratégie Crypto &amp; Souveraineté Financière
+          </p>
         </div>
-        <div className="mt-8 pt-8 border-t border-primary-foreground/20 text-center text-sm text-primary-foreground/70">
-          <p>&copy; {currentYear} CryptoConsult Pro. All Rights Reserved.</p>
-        </div>
+        <nav aria-label="Navigation pied de page" className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
+          <Link href="/etudes-de-cas" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">
+            Études de Cas &amp; Démo
+          </Link>
+          <Link href="/services/securite-ledger-auto-garde" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">
+            Sécurité Ledger
+          </Link>
+          <Link href="/services/consultant-defi-rendement" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">
+            Consultant DeFi
+          </Link>
+          <Link href="/services/conseil-crypto-ile-maurice" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">
+            Île Maurice (17 000 Rs)
+          </Link>
+          <Link href="/blog" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">
+            Notes de Recherche
+          </Link>
+          <Link href="/#simulateur" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">
+            Simulateur
+          </Link>
+          <a
+            href="https://www.linkedin.com/in/david-birota-cryptoconsultme/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-xs text-gray-300 transition-colors hover:text-[#D4AF37]"
+          >
+            <Linkedin className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
+            LinkedIn
+          </a>
+          <a
+            href="https://x.com/ParigOffshore"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-xs text-gray-300 transition-colors hover:text-[#D4AF37]"
+          >
+            <Twitter className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
+            X
+          </a>
+          <a
+            href="https://instagram.com/coinaisseur"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-xs text-gray-300 transition-colors hover:text-[#D4AF37]"
+          >
+            <Instagram className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
+            Instagram
+          </a>
+        </nav>
       </div>
     </footer>
   );

@@ -76,7 +76,7 @@ export default function LeadForm() {
         aria-label="Votre email professionnel"
         autoComplete="email"
         required
-        className="flex-1 px-4 py-3 bg-[#141414] border border-[#D4AF37]/40 rounded-lg text-xs text-white placeholder-gray-400 focus:outline-none focus:border-[#D4AF37]"
+        className="flex-1 px-4 py-3 bg-[#141414] border border-[#D4AF37]/40 rounded-lg text-base sm:text-xs text-white placeholder-gray-400 focus:outline-none focus:border-[#D4AF37]"
         disabled={isLoading}
       />
       <button
