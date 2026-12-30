@@ -12,11 +12,11 @@ export const FAQ_ITEMS = [
   },
   {
     q: "Comment investir dans le Bitcoin et les cryptomonnaies depuis l'Île Maurice ou l'international ?",
-    a: "Depuis l'Île Maurice comme depuis l'Europe, l'investissement s'effectue via des plateformes d'échange régulées offrant des frais institutionnels (0,1 %), suivi d'un rapatriement immédiat vers votre coffre-fort numérique personnel (Auto-Garde). CryptoConsult Pro propose à Maurice un Pack Essentiel à 17 000 Rs (et des mandats sur-mesure à l'international) couvrant l'éducation financière, le plan d'accumulation programmée (DCA), la sécurité matérielle et la conformité des flux bancaires (Off-Ramp)."
+    a: "Depuis l'Île Maurice comme depuis l'Europe, l'investissement s'effectue via des plateformes d'échange régulées offrant des frais réduits en ordres limites (dès ~0,1 % selon plateforme), suivi d'un rapatriement immédiat vers votre coffre-fort numérique personnel (Auto-Garde). CryptoConsult Pro propose à Maurice un Pack Essentiel à 17 000 Rs (et des mandats sur-mesure à l'international) couvrant l'éducation financière, le plan d'accumulation programmée (DCA), la sécurité matérielle et la conformité des flux bancaires (Off-Ramp)."
   },
   {
     q: "Quel rendement peut-on générer en Finance Décentralisée (DeFi) sur des Stablecoins ?",
-    a: "En déployant des Stablecoins (USDC, USDT ou EURC) sur des protocoles de prêts décentralisés institutionnels et audités comme Aave, il est possible de générer un rendement passif compris entre 5 % et 9 % par an (APY) selon les conditions de liquidité du marché, tout en conservant la garde directe de ses clés privées et une disponibilité immédiate du capital."
+    a: "En déployant des Stablecoins (USDC, USDT ou EURC) sur des protocoles de prêts décentralisés institutionnels et audités comme Aave, il est possible de générer un rendement indicatif et variable (historiquement observé entre 5 % et 9 % APY selon la liquidité du marché, non garanti), tout en conservant la garde directe de ses clés privées et une disponibilité immédiate du capital."
   }
 ];
 
@@ -25,14 +25,14 @@ export default function SeoGeoFaqSection() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["FinancialService", "ProfessionalService", "Organization"],
+        "@type": ["ProfessionalService", "Organization"],
         "@id": "https://cryptoconsult.me/#organization",
         "name": "CryptoConsult Pro",
         "alternateName": "Crypto Consult Pro",
         "url": "https://cryptoconsult.me",
         "logo": "https://cryptoconsult.me/profil-david.png",
         "image": "https://cryptoconsult.me/profil-david.png",
-        "description": "Cabinet de conseil en stratégie d'investissement crypto, configuration de hardware wallets (Ledger / Auto-Garde) et rendement en Finance Décentralisée (DeFi) dirigé par David Birota.",
+        "description": "Accompagnement technique et pédagogique indépendant en auto-garde Bitcoin, configuration de hardware wallets (Ledger / Rabby) et sécurité en Finance Décentralisée (DeFi) dirigé par David Birota.",
         "email": "cryptoconsultme@gmail.com",
         "telephone": "+23054741839",
         "priceRange": "€€ - €€€",
@@ -51,26 +51,26 @@ export default function SeoGeoFaqSection() {
         ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
-          "name": "Services de Consulting Crypto & DeFi",
+          "name": "Accompagnement Technique Auto-Garde Crypto, Ledger & DeFi",
           "itemListElement": [
             {
               "@type": "Offer",
               "name": "Pack Essentiel Crypto (Île Maurice)",
-              "description": "Éducation financière, plan d'investissement personnalisé, premiers achats, sécurisation Ledger et suivi trimestriel.",
+              "description": "Formation pédagogique, prise en main des achats à frais réduits, configuration Ledger hors-ligne et suivi trimestriel.",
               "price": "17000",
               "priceCurrency": "MUR"
             },
             {
               "@type": "Offer",
               "name": "Diagnostic & Architecture Souveraine",
-              "description": "Audit quantitatif de portefeuille, Stress-Test de cycle et plan d'allocation sur-mesure.",
+              "description": "Audit de sécurité et de risque de portefeuille non-custodial, analyse tokenomics/dilution et architecture d'auto-garde.",
               "price": "990",
               "priceCurrency": "EUR"
             },
             {
               "@type": "Offer",
               "name": "Mandat d'Implémentation Souveraineté & DeFi",
-              "description": "Configuration assistée 1-to-1 Ledger + Rabby Wallet, déploiement rendement Stablecoins DeFi et plan de sortie.",
+              "description": "Configuration assistée 1-to-1 Ledger + Rabby Wallet, formation aux protocoles DeFi audités et méthodologie de prise de profits.",
               "price": "2500",
               "priceCurrency": "EUR"
             }
@@ -81,7 +81,7 @@ export default function SeoGeoFaqSection() {
         "@type": "Person",
         "@id": "https://cryptoconsult.me/#david-birota",
         "name": "David Birota",
-        "jobTitle": "Consultant en Stratégie Crypto, DeFi & Souveraineté Financière",
+        "jobTitle": "Consultant Technique & Formateur en Auto-Garde Crypto, Sécurité Ledger & DeFi",
         "worksFor": { "@id": "https://cryptoconsult.me/#organization" },
         "url": "https://cryptoconsult.me/#team",
         "image": "https://cryptoconsult.me/profil-david.png",
@@ -91,7 +91,8 @@ export default function SeoGeoFaqSection() {
           "Hardware Wallets (Ledger)",
           "Non-Custodial Asset Security",
           "Tokenomics & FDV Dilution Audit",
-          "Crypto Portfolio Management"
+          "Non-Custodial Wallet Architecture",
+          "Rabby Wallet & Web3 Security Audit"
         ],
         "sameAs": [
           "https://www.linkedin.com/in/david-birota-cryptoconsultme/",

@@ -7,7 +7,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const posts = await getBlogPosts();
-    blogEntries = (posts || []).map((post: any) => ({
+    blogEntries = (posts || []).filter((post: any) => !post.metadata?.noindex).map((post: any) => ({
       url: `${baseUrl}/blog/${post.slug}`,
       lastModified: post.metadata?.date || post.date ? new Date(post.metadata?.date || post.date) : new Date(),
       changeFrequency: 'weekly' as const,

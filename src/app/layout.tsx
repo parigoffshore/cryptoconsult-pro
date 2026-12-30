@@ -18,11 +18,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://cryptoconsult.me'),
   title: {
-    default: 'CryptoConsult Pro — David Birota | Conseil Patrimonial Crypto & Auto-Garde',
+    default: 'CryptoConsult Pro — David Birota | Auto-Garde Bitcoin, Sécurité Ledger & DeFi',
     template: '%s | CryptoConsult Pro',
   },
   description:
-    "Cabinet indépendant de conseil en stratégie crypto, auto-garde sécurisée (Cold Wallet) et reporting fiscal pour particuliers et dirigeants. Simulateur de profil gratuit.",
+    "Accompagnement technique et pédagogique en auto-garde Bitcoin (Ledger), sécurité portefeuille non-custodial (Rabby) et Finance Décentralisée par David Birota. Simulateur de profil gratuit.",
   alternates: {
     canonical: '/',
   },
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     apple: [{ url: '/apple-icon.png?v=2', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
-    title: 'CryptoConsult Pro — David Birota | Conseil Patrimonial Crypto & Auto-Garde',
+    title: 'CryptoConsult Pro — David Birota | Auto-Garde Bitcoin, Sécurité Ledger & DeFi',
     description:
-      "Cabinet indépendant de conseil en stratégie crypto, auto-garde sécurisée (Cold Wallet) et reporting fiscal pour particuliers et dirigeants. Simulateur de profil gratuit.",
+      "Accompagnement technique et pédagogique en auto-garde Bitcoin (Ledger), sécurité portefeuille non-custodial (Rabby) et Finance Décentralisée par David Birota. Simulateur de profil gratuit.",
     url: 'https://cryptoconsult.me',
     siteName: 'CryptoConsult Pro',
     locale: 'fr_FR',

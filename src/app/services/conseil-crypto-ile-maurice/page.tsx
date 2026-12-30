@@ -4,7 +4,7 @@ import { Globe, ShieldCheck, Award, ArrowRight, CheckCircle2 } from 'lucide-reac
 
 export const metadata: Metadata = {
   title: 'Conseil Crypto & Bitcoin à l’Île Maurice (Mauritius) — Pack Essentiel 17 000 Rs | CryptoConsult Pro',
-  description: 'Cabinet de conseil en investissement crypto, Bitcoin et sécurité Ledger basé à l’Île Maurice. Accompagnement éducatif et patrimonial pour résidents mauriciens, expatriés et entreprises (FR / EN).',
+  description: 'Accompagnement technique et pédagogique en auto-garde Bitcoin, sécurité Ledger et DeFi basé à l’Île Maurice pour résidents, expatriés et dirigeants (FR / EN).',
   alternates: {
     canonical: 'https://cryptoconsult.me/services/conseil-crypto-ile-maurice'
   }
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function ConseilCryptoMauricePage() {
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'FinancialService',
+    '@type': 'ProfessionalService',
     name: 'CryptoConsult Pro — Conseil Crypto & Bitcoin Île Maurice (Mauritius)',
     url: 'https://cryptoconsult.me/services/conseil-crypto-ile-maurice',
     telephone: '+23054741839',
@@ -28,7 +28,7 @@ export default function ConseilCryptoMauricePage() {
       name: 'Pack Essentiel Crypto Île Maurice',
       price: '17000',
       priceCurrency: 'MUR',
-      description: 'Éducation financière, plan d’investissement personnalisé, premiers achats au tarif institutionnel, sécurisation Ledger et suivi trimestriel.'
+      description: 'Formation pédagogique, prise en main des achats à frais réduits, configuration Ledger hors-ligne et suivi trimestriel.'
     }
   };
 

@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title: `${post.metadata.title} | CryptoConsult Pro`,
     description: post.metadata.summary,
+    ...(metaAny?.noindex ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
@@ -68,10 +69,13 @@ export default async function BlogPostPage({ params }: { params: Params }) {
     dateModified: post.metadata.date,
     author: {
       '@type': 'Person',
+      '@id': 'https://cryptoconsult.me/#david-birota',
       name: 'David Birota',
+      url: 'https://cryptoconsult.me/#team',
     },
     publisher: {
       '@type': 'Organization',
+      '@id': 'https://cryptoconsult.me/#organization',
       name: 'CryptoConsult Pro',
       url: 'https://cryptoconsult.me',
     },
