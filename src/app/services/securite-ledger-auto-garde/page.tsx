@@ -4,7 +4,7 @@ import { Shield, Key, Lock, CheckCircle2, ArrowRight, AlertTriangle } from 'luci
 
 export const metadata: Metadata = {
   title: 'Configurer un Wallet Hardware (Ledger) & Auto-Garde Crypto | CryptoConsult Pro',
-  description: 'Accompagnement 1-to-1 pour configurer votre clé matérielle Ledger et Rabby Wallet sans erreur technique. Sécurisez vos Bitcoin et cryptomonnaies hors système bancaire avec David Birota.',
+  description: 'Accompagnement technique 1-to-1 pour configurer votre clé matérielle Ledger et Rabby Wallet sans erreur. Sécurisez vos Bitcoin et actifs numériques en auto-garde avec David Birota.',
   alternates: {
     canonical: 'https://cryptoconsult.me/services/securite-ledger-auto-garde'
   }
@@ -13,24 +13,44 @@ export const metadata: Metadata = {
 export default function SecuriteLedgerPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: 'Configuration Hardware Wallet Ledger & Architecture Auto-Garde Souveraine',
-    provider: {
-      '@type': 'Organization',
-      name: 'CryptoConsult Pro',
-      url: 'https://cryptoconsult.me'
-    },
-    areaServed: ['MU', 'FR', 'CH', 'BE', 'CA'],
-    description: 'Accompagnement privé 1-to-1 pour installer, sécuriser et cloisonner une clé matérielle Ledger et un portefeuille Web3 Rabby Wallet avec couloir bancaire Off-Ramp conforme.'
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: 'Configuration Hardware Wallet Ledger & Architecture Auto-Garde Non-Custodiale',
+        provider: {
+          '@type': 'Organization',
+          '@id': 'https://cryptoconsult.me/#organization',
+          name: 'CryptoConsult Pro',
+          url: 'https://cryptoconsult.me'
+        },
+        areaServed: ['MU', 'FR', 'CH', 'BE', 'CA'],
+        description: 'Accompagnement technique et pédagogique 1-to-1 par David Birota pour configurer et cloisonner une clé matérielle Ledger et un portefeuille Web3 Rabby Wallet avec traçabilité Off-Ramp.'
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://cryptoconsult.me' },
+          { '@type': 'ListItem', position: 2, name: 'Sécurité Ledger & Auto-Garde', item: 'https://cryptoconsult.me/services/securite-ledger-auto-garde' }
+        ]
+      }
+    ]
   };
 
   return (
     <div className="bg-gold-ingot text-[#0A0A0A] min-h-screen py-16 px-4 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-4xl space-y-10">
-        <Link href="/" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#0A0A0A] hover:underline">
-          ← Retour à l&apos;accueil CryptoConsult Pro
-        </Link>
+        <nav aria-label="Navigation Services" className="flex flex-wrap items-center justify-between gap-3 text-xs font-black uppercase tracking-widest">
+          <Link href="/" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#0A0A0A] hover:underline">
+            ← Retour à l&apos;accueil CryptoConsult Pro
+          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/services/securite-ledger-auto-garde" className="rounded-full bg-[#D4AF37] px-3 py-1.5 text-[10px] font-black text-[#0A0A0A] border border-[#0A0A0A]">Sécurité Ledger</Link>
+            <Link href="/services/consultant-defi-rendement" className="rounded-full bg-[#0A0A0A] px-3 py-1.5 text-[10px] font-black text-[#D4AF37] hover:brightness-110">Architecture DeFi</Link>
+            <Link href="/services/conseil-crypto-ile-maurice" className="rounded-full bg-[#0A0A0A] px-3 py-1.5 text-[10px] font-black text-[#D4AF37] hover:brightness-110">Île Maurice</Link>
+            <Link href="/a-propos" className="rounded-full border border-[#0A0A0A] bg-white/70 px-3 py-1.5 text-[10px] font-black text-[#0A0A0A] hover:bg-white">À Propos · David Birota</Link>
+          </div>
+        </nav>
 
         {/* EN-TÊTE SEO + RÉPONSE DIRECTE GEO (ANSWER-FIRST) */}
         <header className="onyx-card rounded-2xl p-8 sm:p-10 space-y-5 border-2 border-[#D4AF37]">

@@ -23,6 +23,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0
     },
     {
+      url: `${baseUrl}/a-propos`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.95
+    },
+    {
       url: `${baseUrl}/services/securite-ledger-auto-garde`,
       lastModified: new Date(),
       changeFrequency: 'weekly',

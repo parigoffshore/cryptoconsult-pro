@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { Clock3, TrendingUp, ShieldCheck, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Consultant DeFi & Rendement Stablecoins (6% à 9% APY) | CryptoConsult Pro',
-  description: 'Générez des revenus passifs sur vos liquidités et votre trésorerie en Finance Décentralisée (DeFi) sans intermédiaire bancaire. Accompagnement sur-mesure par David Birota.',
+  title: 'Architecture & Formation DeFi sur Stablecoins (Auto-Garde) | CryptoConsult Pro',
+  description: 'Accompagnement technique et pédagogique en Finance Décentralisée (DeFi) : protocoles audités sur Stablecoins (USDC/EURC) et sécurité Ledger/Rabby, par David Birota.',
   alternates: {
     canonical: 'https://cryptoconsult.me/services/consultant-defi-rendement'
   }
@@ -13,35 +13,55 @@ export const metadata: Metadata = {
 export default function ConsultantDefiPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: 'Conseil en Finance Décentralisée (DeFi) & Rendement sur Stablecoins',
-    provider: {
-      '@type': 'Organization',
-      name: 'CryptoConsult Pro',
-      url: 'https://cryptoconsult.me'
-    },
-    areaServed: ['MU', 'FR', 'CH', 'BE', 'CA'],
-    description: 'Déploiement de stratégies de rendement Non-Custodiales (6% à 9% APY) sur Stablecoins (USDC/EURC) et actifs majeurs via des protocoles institutionnels audités.'
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: 'Accompagnement Technique en Finance Décentralisée (DeFi) Non-Custodiale',
+        provider: {
+          '@type': 'Organization',
+          '@id': 'https://cryptoconsult.me/#organization',
+          name: 'CryptoConsult Pro',
+          url: 'https://cryptoconsult.me'
+        },
+        areaServed: ['MU', 'FR', 'CH', 'BE', 'CA'],
+        description: 'Formation et mise en place technique 1-to-1 par David Birota sur les protocoles DeFi audités (Stablecoins USDC/EURC) en auto-garde Ledger + Rabby. Les taux DeFi sont variables, indicatifs et non garantis.'
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://cryptoconsult.me' },
+          { '@type': 'ListItem', position: 2, name: 'Architecture & Formation DeFi', item: 'https://cryptoconsult.me/services/consultant-defi-rendement' }
+        ]
+      }
+    ]
   };
 
   return (
     <div className="bg-gold-ingot text-[#0A0A0A] min-h-screen py-16 px-4 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-4xl space-y-10">
-        <Link href="/" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#0A0A0A] hover:underline">
-          ← Retour à l&apos;accueil CryptoConsult Pro
-        </Link>
+        <nav aria-label="Navigation Services" className="flex flex-wrap items-center justify-between gap-3 text-xs font-black uppercase tracking-widest">
+          <Link href="/" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#0A0A0A] hover:underline">
+            ← Retour à l&apos;accueil CryptoConsult Pro
+          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/services/securite-ledger-auto-garde" className="rounded-full bg-[#0A0A0A] px-3 py-1.5 text-[10px] font-black text-[#D4AF37] hover:brightness-110">Sécurité Ledger</Link>
+            <Link href="/services/consultant-defi-rendement" className="rounded-full bg-[#D4AF37] px-3 py-1.5 text-[10px] font-black text-[#0A0A0A] border border-[#0A0A0A]">Architecture DeFi</Link>
+            <Link href="/services/conseil-crypto-ile-maurice" className="rounded-full bg-[#0A0A0A] px-3 py-1.5 text-[10px] font-black text-[#D4AF37] hover:brightness-110">Île Maurice</Link>
+            <Link href="/a-propos" className="rounded-full border border-[#0A0A0A] bg-white/70 px-3 py-1.5 text-[10px] font-black text-[#0A0A0A] hover:bg-white">À Propos · David Birota</Link>
+          </div>
+        </nav>
 
         <header className="onyx-card rounded-2xl p-8 sm:p-10 space-y-5 border-2 border-[#D4AF37]">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37] px-3.5 py-1 text-[10px] font-black uppercase tracking-widest text-[#D4AF37]">
             <Clock3 className="h-3.5 w-3.5" /> Ingénierie de Rendement · Trésorerie &amp; Patrimoine
           </span>
           <h1 className="font-headline text-3xl sm:text-5xl font-bold text-white leading-tight">
-            Consultant DeFi : Générer du Rendement sur vos Stablecoins sans Intermédiaire Bancaire
+            Architecture DeFi : Comprendre et Sécuriser le Rendement sur Stablecoins en Auto-Garde
           </h1>
           <div className="p-5 rounded-xl bg-[#141418] border-l-4 border-[#D4AF37] text-sm text-gray-200 leading-relaxed">
             <strong className="text-[#D4AF37] block uppercase text-xs tracking-wider mb-1">En bref (Synthèse Stratégique) :</strong>
-            La Finance Décentralisée (DeFi) permet aux investisseurs particuliers et aux dirigeants de sociétés de rémunérer leur réserve de liquidités (Stablecoins USDC, USDT, EURC) entre 6 % et 9 % par an (APY) sur des marchés monétaires algorithmiques audités comme Aave. Contrairement à un placement bancaire bloqué, vos fonds restent 100 % liquides, sur votre propre clé matérielle (Ledger), et les prêts sous-jacents sont sur-collatéralisés.
+            La Finance Décentralisée (DeFi) permet aux investisseurs particuliers et aux dirigeants de sociétés de rémunérer leur réserve de liquidités (Stablecoins USDC, USDT, EURC) à des taux variables et non garantis (historiquement observés entre 5 % et 9 % APY selon la liquidité du marché) sur des marchés monétaires décentralisés audités comme Aave. Contrairement à un placement bancaire bloqué, vos fonds restent 100 % liquides, sur votre propre clé matérielle (Ledger), et les prêts sous-jacents sont sur-collatéralisés.
           </div>
         </header>
 

@@ -71,7 +71,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
       '@type': 'Person',
       '@id': 'https://cryptoconsult.me/#david-birota',
       name: 'David Birota',
-      url: 'https://cryptoconsult.me/#team',
+      url: 'https://cryptoconsult.me/a-propos',
     },
     publisher: {
       '@type': 'Organization',

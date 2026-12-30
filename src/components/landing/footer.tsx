@@ -10,21 +10,24 @@ export default function Footer() {
             CRYPTO<span className="text-[#D4AF37]">CONSULT</span> PRO
           </p>
           <p className="text-[11px] text-gray-400 mt-1">
-            © 2026 CryptoConsult Pro · David Birota · Cabinet de Conseil en Stratégie Crypto &amp; Souveraineté Financière
+            © 2026 CryptoConsult Pro · David Birota · Accompagnement Technique Auto-Garde Crypto, Ledger &amp; DeFi
           </p>
         </div>
         <nav aria-label="Navigation pied de page" className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
-          <Link href="/etudes-de-cas" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">
-            Études de Cas &amp; Démo
+          <Link href="/a-propos" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">
+            À Propos (David Birota)
           </Link>
           <Link href="/services/securite-ledger-auto-garde" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">
             Sécurité Ledger
           </Link>
           <Link href="/services/consultant-defi-rendement" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">
-            Consultant DeFi
+            Architecture DeFi
           </Link>
           <Link href="/services/conseil-crypto-ile-maurice" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">
             Île Maurice (17 000 Rs)
+          </Link>
+          <Link href="/etudes-de-cas" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">
+            Études de Cas &amp; Démo
           </Link>
           <Link href="/blog" className="text-xs text-gray-300 transition-colors hover:text-[#D4AF37]">
             Notes de Recherche

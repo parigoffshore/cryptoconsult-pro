@@ -36,9 +36,17 @@ export default function ConseilCryptoMauricePage() {
     <div className="bg-gold-ingot text-[#0A0A0A] min-h-screen py-16 px-4 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto max-w-4xl space-y-10">
-        <Link href="/" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#0A0A0A] hover:underline">
-          ← Retour à l&apos;accueil CryptoConsult Pro
-        </Link>
+        <nav aria-label="Navigation Services" className="flex flex-wrap items-center justify-between gap-3 text-xs font-black uppercase tracking-widest">
+          <Link href="/" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#0A0A0A] hover:underline">
+            ← Retour à l&apos;accueil CryptoConsult Pro
+          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/services/securite-ledger-auto-garde" className="rounded-full bg-[#0A0A0A] px-3 py-1.5 text-[10px] font-black text-[#D4AF37] hover:brightness-110">Sécurité Ledger</Link>
+            <Link href="/services/consultant-defi-rendement" className="rounded-full bg-[#0A0A0A] px-3 py-1.5 text-[10px] font-black text-[#D4AF37] hover:brightness-110">Architecture DeFi</Link>
+            <Link href="/services/conseil-crypto-ile-maurice" className="rounded-full bg-[#D4AF37] px-3 py-1.5 text-[10px] font-black text-[#0A0A0A] border border-[#0A0A0A]">Île Maurice</Link>
+            <Link href="/a-propos" className="rounded-full border border-[#0A0A0A] bg-white/70 px-3 py-1.5 text-[10px] font-black text-[#0A0A0A] hover:bg-white">À Propos · David Birota</Link>
+          </div>
+        </nav>
 
         <header className="onyx-card rounded-2xl p-8 sm:p-10 space-y-5 border-2 border-[#D4AF37]">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37] px-3.5 py-1 text-[10px] font-black uppercase tracking-widest text-[#D4AF37]">
