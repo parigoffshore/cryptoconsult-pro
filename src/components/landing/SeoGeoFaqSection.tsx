@@ -47,7 +47,7 @@ export default function SeoGeoFaqSection() {
         "sameAs": [
           "https://www.linkedin.com/in/david-birota-cryptoconsultme/",
           "https://x.com/ParigOffshore",
-          "https://instagram.com/coinaisseur"
+          "https://instagram.com/coinaisseur", "https://www.youtube.com/@CryptoConsultPro", "https://www.youtube.com/channel/UCdM04bOhFUgSFrDJBMbkDaA"
         ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
@@ -97,7 +97,7 @@ export default function SeoGeoFaqSection() {
         "sameAs": [
           "https://www.linkedin.com/in/david-birota-cryptoconsultme/",
           "https://x.com/ParigOffshore",
-          "https://instagram.com/coinaisseur"
+          "https://instagram.com/coinaisseur", "https://www.youtube.com/@CryptoConsultPro", "https://www.youtube.com/channel/UCdM04bOhFUgSFrDJBMbkDaA"
         ]
       },
       {

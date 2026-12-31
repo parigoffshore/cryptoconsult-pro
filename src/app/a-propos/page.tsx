@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   TrendingUp,
   Twitter,
+  Youtube,
 } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -109,6 +110,8 @@ export default function AProposPage() {
         ],
         sameAs: [
           'https://www.linkedin.com/in/david-birota-cryptoconsultme/',
+          'https://www.youtube.com/@CryptoConsultPro',
+          'https://www.youtube.com/channel/UCdM04bOhFUgSFrDJBMbkDaA',
           'https://x.com/ParigOffshore',
           'https://instagram.com/coinaisseur',
         ],
@@ -212,6 +215,14 @@ export default function AProposPage() {
                   className="inline-flex items-center gap-2 rounded-lg border border-[#D4AF37]/40 bg-[#141418] px-3.5 py-2 text-xs font-bold text-gray-200 hover:border-[#D4AF37] hover:text-[#D4AF37]"
                 >
                   <Instagram className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" /> Instagram (@coinaisseur)
+                </a>
+                <a
+                  href="https://www.youtube.com/@CryptoConsultPro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#D4AF37]/40 bg-[#141418] px-3.5 py-2 text-xs font-bold text-gray-200 hover:border-[#D4AF37] hover:text-[#D4AF37]"
+                >
+                  <Youtube className="h-4 w-4 text-[#D4AF37]" aria-hidden="true" /> YouTube
                 </a>
               </div>
             </div>

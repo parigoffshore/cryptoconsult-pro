@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Instagram, Linkedin, Twitter } from 'lucide-react';
+import { Instagram, Linkedin, Twitter, Youtube } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -61,6 +61,15 @@ export default function Footer() {
           >
             <Instagram className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
             Instagram
+          </a>
+          <a
+            href="https://www.youtube.com/@CryptoConsultPro"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-xs text-gray-300 transition-colors hover:text-[#D4AF37]"
+          >
+            <Youtube className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
+            YouTube
           </a>
         </nav>
       </div>
