@@ -1,3 +1,4 @@
+import ServiceYoutubeShortCard from '@/components/services/ServiceYoutubeShortCard';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Globe, ShieldCheck, Award, ArrowRight, CheckCircle2 } from 'lucide-react';
@@ -64,6 +65,8 @@ export default function ConseilCryptoMauricePage() {
             </p>
           </div>
         </header>
+
+        <ServiceYoutubeShortCard serviceKey="international" />
 
         {/* OFFRE LOCALE MAURICE : PACK ESSENTIEL 17 000 RS */}
         <section className="onyx-card rounded-2xl p-8 space-y-6 border border-[#D4AF37]">

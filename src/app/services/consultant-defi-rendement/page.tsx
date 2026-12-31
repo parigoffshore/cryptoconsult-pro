@@ -1,3 +1,4 @@
+import ServiceYoutubeShortCard from '@/components/services/ServiceYoutubeShortCard';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Clock3, TrendingUp, ShieldCheck, ArrowRight } from 'lucide-react';
@@ -64,6 +65,8 @@ export default function ConsultantDefiPage() {
             La Finance Décentralisée (DeFi) permet aux investisseurs particuliers et aux dirigeants de sociétés de rémunérer leur réserve de liquidités (Stablecoins USDC, USDT, EURC) à des taux variables et non garantis (historiquement observés entre 5 % et 9 % APY selon la liquidité du marché) sur des marchés monétaires décentralisés audités comme Aave. Contrairement à un placement bancaire bloqué, vos fonds restent 100 % liquides, sur votre propre clé matérielle (Ledger), et les prêts sous-jacents sont sur-collatéralisés.
           </div>
         </header>
+
+        <ServiceYoutubeShortCard serviceKey="defi" />
 
         <section className="onyx-card rounded-2xl p-8 space-y-6">
           <h2 className="font-headline text-2xl sm:text-3xl text-[#D4AF37]">

@@ -1,3 +1,4 @@
+import ServiceYoutubeShortCard from '@/components/services/ServiceYoutubeShortCard';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Shield, Key, Lock, CheckCircle2, ArrowRight, AlertTriangle } from 'lucide-react';
@@ -65,6 +66,8 @@ export default function SecuriteLedgerPage() {
             Configurer un portefeuille matériel (Hardware Wallet de type Ledger) consiste à extraire vos clés privées des plateformes d&apos;échange centralisées (Binance, Kraken, SwissBorg) pour les stocker hors ligne. Notre accompagnement individuel met en place une architecture à deux étages — une Chambre Forte froide (Ledger) isolée pour 80 % de votre patrimoine et un sas Web3 (Rabby Wallet) pour vos opérations — afin d&apos;éliminer tout risque de piratage, de blocage de compte ou d&apos;erreur de réseau.
           </div>
         </header>
+
+        <ServiceYoutubeShortCard serviceKey="ledger" />
 
         {/* TABLEAU COMPARATIF (FORTEMENT CITÉ PAR LES IA / GEO) */}
         <section className="onyx-card rounded-2xl p-8 space-y-6">
